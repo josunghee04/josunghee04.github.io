@@ -198,6 +198,11 @@
   .rcard h3{font-family:var(--sans);font-style:normal;font-size:20px;font-weight:600;margin:0 0 7px;letter-spacing:-.012em}
   .rcard .en{font-size:10px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase;font-weight:500}
   .rcard p{margin:16px 0 0;font-size:13.5px;color:var(--faint);line-height:1.75}
+  a.rcard{display:block}
+  .rcard:focus-visible{outline:2px solid var(--teal-2);outline-offset:3px}
+  .rcard .more{margin-top:18px;font-size:12px;color:var(--teal);letter-spacing:.03em}
+  .rcard .more i{font-style:normal;display:inline-block;margin-left:4px;transition:transform .28s cubic-bezier(.2,.7,.3,1)}
+  .rcard:hover .more i{transform:translateX(4px)}
 
   /* works */
   .tabs{display:flex;gap:6px;margin-bottom:22px}
@@ -458,14 +463,16 @@
   <div class="sec-head"><h2>Profile</h2><p>ABOUT</p><div class="rule"></div></div>
   <div class="profile reveal">
     <div>
-      <div class="bio">
-        <h4>Biography</h4>
-        <div class="placeholder">A short self-introduction — research background and current interests, 2–4 sentences.</div>
-      </div>
       <div class="tl">
         <h4>Education &amp; Experience</h4>
         <div class="tl-row"><span>2025 –</span><div>Undergraduate researcher, Evosys Lab</div></div>
         <div class="tl-row"><span>2023 –</span><div>B.S. student, Department of Biology Education, Jeonbuk National University</div></div>
+      </div>
+      <div class="tl cert">
+        <h4>Certifications</h4>
+        <div class="cert-row">Engineer Biological Classification (Animals) <span lang="ko">· 생물분류기사(동물)</span></div>
+        <div class="cert-row">PADI Open Water Diver <span>· Scuba Diving</span></div>
+        <div class="cert-row">AIDA1 <span>· Freediving</span></div>
       </div>
     </div>
     <div>
@@ -477,12 +484,6 @@
         <dt>INSTAGRAM</dt><dd><a href="https://instagram.com/skittles_shrimp" target="_blank" rel="noopener">@skittles_shrimp</a></dd>
         <dt>AQUADEX</dt><dd><a href="https://aquadex-three.vercel.app/?tank=freshwater#view=5b5a5a5935b192835495d29a45f1cb06" target="_blank" rel="noopener">3D specimen aquarium</a></dd>
       </dl>
-      <div class="tl cert">
-        <h4>Certifications</h4>
-        <div class="cert-row">Engineer Biological Classification (Animals) <span lang="ko">· 생물분류기사(동물)</span></div>
-        <div class="cert-row">PADI Open Water Diver <span>· Scuba Diving</span></div>
-        <div class="cert-row">AIDA1 <span>· Freediving</span></div>
-      </div>
     </div>
   </div>
 </section>
@@ -613,13 +614,7 @@ const RESEARCH = [
   {t:"Brachyura",en:"True crabs · Infraorder",icon:"crab"},
   {t:"Caridea",en:"Caridean shrimps · Infraorder",icon:"shrimp"}
 ];
-document.getElementById("research-cards").innerHTML = RESEARCH.map(r => `
-  <div class="rcard">
-    ${ICON[r.icon].replace("<svg ", '<svg class="ico" ')}
-    <h3>${r.t}</h3>
-    <div class="en">${r.en}</div>
-    <p>Description to be added.</p>
-  </div>`).join("");
+/* cards are drawn below, once the specimen data exists (they link into the Archive) */
 
 /* ---------- works (empty, structure kept) ---------- */
 const WORKS = { pub:[], pre:[] };
@@ -658,6 +653,18 @@ const DATA = [
   site:"", lat:"", lon:"", date:"", leg:"", hab:"", memo:"", tags:[]
 }, d, {imgs:d.imgs.map(k => PHOTO[k])}));
 const DASH = "—";
+
+/* ---------- research cards → archive, filtered by group ---------- */
+document.getElementById("research-cards").innerHTML = RESEARCH.map(r => {
+  const n = DATA.filter(d => d.group === r.t).length;
+  return `
+  <a class="rcard" href="#/archive/${r.t}" title="Archive에서 ${r.t} 표본 보기">
+    ${ICON[r.icon].replace("<svg ", '<svg class="ico" ')}
+    <h3>${r.t}</h3>
+    <div class="en">${r.en}</div>
+    <p>Description to be added.</p>
+    <div class="more">${n} specimen${n === 1 ? "" : "s"} in Archive <i>→</i></div>
+  </a>`; }).join("");
 const v = x => (x && String(x).trim()) ? x : DASH;
 
 /* ---------- filters ---------- */
@@ -864,14 +871,22 @@ document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
 /* ---------- router ---------- */
 const PAGES = ["home","profile","research","works","fieldwork","archive"];
 const links = [...document.querySelectorAll("#nav a")];
-function show(id){
+function show(route){
+  let [id, sub] = route.split("/");
   if(!PAGES.includes(id)) id = "home";
   document.querySelectorAll(".page").forEach(el => el.classList.toggle("on", el.id === id));
   links.forEach(l => l.classList.toggle("on", l.getAttribute("href") === "#/" + id));
   const page = document.getElementById(id);
   page.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
   page.querySelectorAll(".sea .fill").forEach(f => f.style.width = f.dataset.w + "%");
-  if(id === "archive") render();
+  if(id === "archive"){
+    const g = sub && GROUPS.find(x => x.toLowerCase() === decodeURIComponent(sub).toLowerCase());
+    if(g){
+      active = g;
+      [...fEl.querySelectorAll(".chip")].forEach(c => c.setAttribute("aria-pressed", c.dataset.k === active));
+    }
+    render();
+  }
   document.body.classList.toggle("home", id === "home");
   const TITLE = {home:"", profile:"Profile", research:"Research", works:"Works",
                  fieldwork:"Fieldwork", archive:"Archive"};
