@@ -371,9 +371,53 @@
     background-attachment:fixed}
   .card,.profile,.rcard,.panelbox,.note{background:rgba(255,255,255,.96)}
   .card:hover{background:rgba(255,255,255,.97)}
+  /* Aquadex link */
+  .aqx{margin-left:auto;align-self:center;display:inline-flex;align-items:center;gap:7px;
+    border:1px solid var(--line);background:var(--paper);color:var(--teal);
+    font-size:12px;letter-spacing:.03em;padding:6px 14px;border-radius:100px;white-space:nowrap;
+    transition:border-color .18s,box-shadow .18s,transform .28s cubic-bezier(.2,.7,.3,1)}
+  .aqx:hover{border-color:var(--teal-2);box-shadow:var(--shadow);transform:translateY(-2px)}
+  .aqx svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  #archive .sec-head{flex-wrap:wrap;row-gap:10px}
+  @media(max-width:520px){.aqx{margin-left:0}}
+
+  /* ---------- one-screen layout ----------
+     Home always fills exactly one screen. */
+  body.home{height:100vh;height:100dvh;min-height:0}
+  .hero.page.on{flex:1 1 0;min-height:240px}
+  /* Every other page is locked to the viewport height too, and its spacing shrinks
+     with the window (--u: 0 at 560px tall, 400px at 960px and taller). Below 901px
+     wide or 560px tall those pages keep the normal scrolling layout. */
+  @media (min-width:901px) and (min-height:560px){
+    body{--u:clamp(0px,calc(100vh - 560px),400px);--wave:calc(22px + var(--u)*.16);
+      height:100vh;height:100dvh;min-height:0}
+    body:not(.home){overflow:hidden}
+    .footwave,.footwave svg{height:var(--wave)}
+    body.home .footwave{margin-top:calc(-1*var(--wave))}
+    .hero-in{padding-bottom:calc(46px + var(--u)*.1)}
+    footer{padding-top:calc(6px + var(--u)*.05);padding-bottom:calc(10px + var(--u)*.09)}
+    section.page.on{flex:1 1 0;min-height:0;overflow-y:auto;max-width:none;
+      padding:calc(12px + var(--u)*.115) max(28px,calc(50% - 562px)) calc(6px + var(--u)*.145)}
+    section.page .sec-head{margin-bottom:calc(10px + var(--u)*.04)}
+    .sec-head h2{font-size:calc(24px + var(--u)*.02)}
+    .profile{padding-top:calc(16px + var(--u)*.07);padding-bottom:calc(16px + var(--u)*.07)}
+    .bio{margin-bottom:calc(14px + var(--u)*.05)}
+    .cert{margin-top:calc(14px + var(--u)*.05)}
+    .bio .placeholder{padding-top:calc(14px + var(--u)*.075);padding-bottom:calc(14px + var(--u)*.075)}
+    .tl h4,.bio h4{margin-bottom:calc(8px + var(--u)*.02)}
+    .tl-row,.cert-row{padding-top:calc(3px + var(--u)*.015);padding-bottom:calc(3px + var(--u)*.015)}
+    .dl{row-gap:calc(7px + var(--u)*.015)}
+    .controls{top:0;padding:calc(6px + var(--u)*.02) 0 calc(6px + var(--u)*.015)}
+    .resultline{margin-top:calc(8px + var(--u)*.025)}
+    .thumb{height:calc(104px + var(--u)*.16)}
+  }
+  @media (min-width:901px) and (max-width:1179px) and (min-height:560px){
+    .grid{grid-template-columns:repeat(4,1fr)}
+    .profile{grid-template-columns:.92fr 1.08fr;gap:32px;padding:calc(12px + var(--u)*.07) 28px}
+  }
 </style>
 </head>
-<body>
+<body class="home">
 
 <header>
   <div class="bar">
@@ -423,12 +467,6 @@
         <div class="tl-row"><span>2025 –</span><div>Undergraduate researcher, Evosys Lab</div></div>
         <div class="tl-row"><span>2023 –</span><div>B.S. student, Department of Biology Education, Jeonbuk National University</div></div>
       </div>
-      <div class="tl cert">
-        <h4>Certifications</h4>
-        <div class="cert-row">Engineer Biological Classification (Animals) <span lang="ko">· 생물분류기사(동물)</span></div>
-        <div class="cert-row">PADI Open Water Diver <span>· Scuba Diving</span></div>
-        <div class="cert-row">AIDA1 <span>· Freediving</span></div>
-      </div>
     </div>
     <div>
       <dl class="dl">
@@ -437,7 +475,14 @@
         <dt>COLLEGE</dt><dd>Department of Biology Education,<br>Jeonbuk National University</dd>
         <dt>EMAIL</dt><dd><a href="mailto:sunghea0618@naver.com">sunghea0618@naver.com</a></dd>
         <dt>INSTAGRAM</dt><dd><a href="https://instagram.com/skittles_shrimp" target="_blank" rel="noopener">@skittles_shrimp</a></dd>
+        <dt>AQUADEX</dt><dd><a href="https://aquadex-three.vercel.app/?tank=freshwater#view=5b5a5a5935b192835495d29a45f1cb06" target="_blank" rel="noopener">3D specimen aquarium</a></dd>
       </dl>
+      <div class="tl cert">
+        <h4>Certifications</h4>
+        <div class="cert-row">Engineer Biological Classification (Animals) <span lang="ko">· 생물분류기사(동물)</span></div>
+        <div class="cert-row">PADI Open Water Diver <span>· Scuba Diving</span></div>
+        <div class="cert-row">AIDA1 <span>· Freediving</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -477,7 +522,8 @@
 
 <!-- ARCHIVE -->
 <section class="page" id="archive">
-  <div class="sec-head"><h2>Archive</h2><p>SPECIMEN RECORDS</p><div class="rule"></div></div>
+  <div class="sec-head"><h2>Archive</h2><p>SPECIMEN RECORDS</p><div class="rule"></div>
+    <a class="aqx" href="https://aquadex-three.vercel.app/?tank=freshwater#view=5b5a5a5935b192835495d29a45f1cb06" target="_blank" rel="noopener" title="아쿠아덱스 3D 수조에서 표본 보기">View in 3D · Aquadex <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.2 3.8L3.5 12.5"/></svg></a></div>
   <div class="controls">
     <div class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
@@ -496,6 +542,7 @@
     <span>Last updated 2026. 08. 17</span>
     <a href="mailto:sunghea0618@naver.com">Email</a>
     <a href="https://instagram.com/skittles_shrimp" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://aquadex-three.vercel.app/?tank=freshwater#view=5b5a5a5935b192835495d29a45f1cb06" target="_blank" rel="noopener">Aquadex</a>
   </div>
 </footer>
 
