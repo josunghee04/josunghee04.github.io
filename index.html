@@ -195,8 +195,10 @@
   .rcard{background:var(--paper);border:1px solid var(--line-soft);border-radius:16px;transition:.3s}
   a.rcard{display:grid;grid-template-columns:330px minmax(0,1fr) auto;align-items:center;column-gap:36px;padding:26px 32px}
   .rhead{grid-column:1}
-  .rcard p{grid-column:2;margin:0;padding-left:36px;border-left:1px solid var(--line-soft);align-self:stretch;
-    display:flex;align-items:center;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+  .rtags{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:8px 10px;
+    padding-left:36px;border-left:1px solid var(--line-soft);align-self:stretch}
+  .rtags span{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);
+    border:1px solid var(--line);border-radius:100px;padding:6px 13px;white-space:nowrap}
   .rcard .more{grid-column:3}
   .rcard:hover{border-color:rgba(34,119,181,.26);box-shadow:var(--shadow);transform:translateY(-3px)}
   .rcard:focus-visible{outline:2px solid var(--teal-2);outline-offset:3px}
@@ -210,7 +212,7 @@
   @media(max-width:900px){
     a.rcard{grid-template-columns:minmax(0,1fr) auto;padding:22px 24px;column-gap:16px}
     .rcard .more{grid-column:2}
-    .rcard p{grid-column:1/-1;grid-row:2;border-left:0;border-top:1px solid var(--line-soft);padding:14px 0 0;margin-top:16px}
+    .rtags{grid-column:1/-1;grid-row:2;border-left:0;border-top:1px solid var(--line-soft);padding:14px 0 0;margin-top:16px}
   }
 
   /* works */
@@ -479,7 +481,8 @@
     .grid{grid-template-columns:repeat(4,1fr)}
     a.rcard{grid-template-columns:230px minmax(0,1fr) auto;column-gap:24px;padding-left:24px;padding-right:24px}
     .rcard .en span{display:none}
-    .rcard p{padding-left:24px;font-size:13px;line-height:1.55}
+    .rtags{padding-left:24px;gap:6px 8px}
+    .rtags span{padding:5px 10px;letter-spacing:.08em}
     .thumb{height:calc(56px + var(--u)*.225)}
     .profile{grid-template-columns:.92fr 1.08fr;gap:32px;padding:calc(12px + var(--u)*.07) 28px}
   }
@@ -694,11 +697,11 @@ const ICON = {
 /* ---------- research ---------- */
 const RESEARCH = [
   {t:"Brachyura",en:"True crabs",rank:"Infraorder",icon:"crab",
-   desc:"Broad carapace, with a short abdomen folded beneath the body."},
+   tags:["Broad carapace", "Folded abdomen", "One pair of claws"]},
   {t:"Caridea",en:"Caridean shrimps",rank:"Infraorder",icon:"shrimp",
-   desc:"Second abdominal segment overlaps the segments before and after it."},
+   tags:["Overlapping 2nd segment", "Compressed body", "Two pairs of claws"]},
   {t:"Astacidea",en:"Crayfishes & lobsters",rank:"Infraorder",icon:"crayfish",
-   desc:"First three pairs of legs end in claws, the first pair greatly enlarged."}
+   tags:["Enlarged first claws", "Cylindrical body", "Three pairs of claws"]}
 ];
 /* cards are drawn below, once the specimen data exists (they link into the Archive) */
 
@@ -831,7 +834,7 @@ document.getElementById("research-cards").innerHTML = RESEARCH.map(r => {
   <a class="rcard" href="#/archive/${r.t}" title="Archive에서 ${r.t} 표본 보기">
     <div class="rhead">${ICON[r.icon].replace("<svg ", '<svg class="ico" ')}
       <div><h3>${r.t}</h3><div class="en">${r.en}<span> · ${r.rank}</span></div></div></div>
-    ${r.desc ? `<p>${r.desc}</p>` : ""}
+    ${r.tags ? `<div class="rtags">${r.tags.map(t => `<span>${t}</span>`).join("")}</div>` : ""}
     <div class="more">${n} specimen${n === 1 ? "" : "s"} <i>→</i></div>
   </a>`; }).join("");
 const v = x => (x && String(x).trim()) ? x : DASH;
