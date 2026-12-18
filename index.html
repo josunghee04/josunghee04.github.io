@@ -193,24 +193,24 @@
   /* research: three wide rows, one per group */
   .research{display:grid;grid-template-columns:1fr;gap:16px}
   .rcard{background:var(--paper);border:1px solid var(--line-soft);border-radius:16px;transition:.3s}
-  a.rcard{display:grid;grid-template-columns:320px minmax(0,1fr) auto;align-items:center;column-gap:36px;padding:26px 32px}
+  a.rcard{display:grid;grid-template-columns:330px minmax(0,1fr) auto;align-items:center;column-gap:36px;padding:26px 32px}
+  .rhead{grid-column:1}
+  .rcard p{grid-column:2;margin:0;padding-left:36px;border-left:1px solid var(--line-soft);align-self:stretch;
+    display:flex;align-items:center;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+  .rcard .more{grid-column:3}
   .rcard:hover{border-color:rgba(34,119,181,.26);box-shadow:var(--shadow);transform:translateY(-3px)}
   .rcard:focus-visible{outline:2px solid var(--teal-2);outline-offset:3px}
   .rhead{display:flex;align-items:center;gap:16px}
   .rcard .ico{flex:none;width:44px;height:44px;color:var(--teal);opacity:.85}
   .rcard h3{font-family:var(--sans);font-style:normal;font-size:20px;font-weight:600;margin:0 0 5px;letter-spacing:-.012em}
   .rcard .en{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-weight:500;white-space:nowrap}
-  .rspecies{list-style:none;margin:0;padding:0 0 0 36px;border-left:1px solid var(--line-soft);align-self:stretch;
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 28px;align-content:center}
-  .rspecies li{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;line-height:1.4}
-  .rspecies i{font-family:var(--serif);font-size:15.5px;color:var(--ink)}
-  .rspecies span{font-size:12px;color:var(--muted);letter-spacing:-.01em;white-space:nowrap}
   .rcard .more{font-size:12px;color:var(--teal);letter-spacing:.03em;white-space:nowrap}
   .rcard .more i{font-style:normal;display:inline-block;margin-left:4px;transition:transform .28s cubic-bezier(.2,.7,.3,1)}
   .rcard:hover .more i{transform:translateX(4px)}
   @media(max-width:900px){
-    a.rcard{grid-template-columns:1fr;row-gap:16px;padding:24px}
-    .rspecies{grid-template-columns:1fr;border-left:0;border-top:1px solid var(--line-soft);padding:14px 0 0}
+    a.rcard{grid-template-columns:minmax(0,1fr) auto;padding:22px 24px;column-gap:16px}
+    .rcard .more{grid-column:2}
+    .rcard p{grid-column:1/-1;grid-row:2;border-left:0;border-top:1px solid var(--line-soft);padding:14px 0 0;margin-top:16px}
   }
 
   /* works */
@@ -467,7 +467,7 @@
     #research.on{display:flex;flex-direction:column}
     #research.on > *{width:100%}
     .research{flex:1 1 auto;gap:calc(10px + var(--u)*.025);
-      grid-auto-rows:minmax(min-content,1fr);max-height:calc(540px + 2*(10px + var(--u)*.025))}
+      grid-auto-rows:minmax(min-content,1fr);max-height:calc(372px + 2*(10px + var(--u)*.025))}
     a.rcard{padding-top:calc(10px + var(--u)*.03);padding-bottom:calc(10px + var(--u)*.03)}
     .controls{top:0;padding:calc(6px + var(--u)*.02) 0 calc(6px + var(--u)*.015)}
     .resultline{margin-top:calc(8px + var(--u)*.025)}
@@ -477,14 +477,10 @@
   }
   @media (min-width:901px) and (max-width:1179px) and (min-height:560px){
     .grid{grid-template-columns:repeat(4,1fr)}
+    a.rcard{grid-template-columns:230px minmax(0,1fr) auto;column-gap:24px;padding-left:24px;padding-right:24px}
+    .rcard .en span{display:none}
+    .rcard p{padding-left:24px;font-size:13px;line-height:1.55}
     .thumb{height:calc(56px + var(--u)*.225)}
-    a.rcard{grid-template-columns:210px minmax(0,1fr) auto;column-gap:24px;padding-left:24px;padding-right:24px}
-    .rcard .ico{width:36px;height:36px}
-    .rhead{gap:12px}
-    .rspecies{padding-left:24px;column-gap:20px}
-    .rspecies li{line-height:1.3}
-    .rspecies i{font-size:14.5px}
-    .rspecies span,.rcard .en span{display:none}
     .profile{grid-template-columns:.92fr 1.08fr;gap:32px;padding:calc(12px + var(--u)*.07) 28px}
   }
 </style>
@@ -697,9 +693,12 @@ const ICON = {
 
 /* ---------- research ---------- */
 const RESEARCH = [
-  {t:"Brachyura",en:"True crabs",rank:"Infraorder",icon:"crab"},
-  {t:"Caridea",en:"Caridean shrimps",rank:"Infraorder",icon:"shrimp"},
-  {t:"Astacidea",en:"Crayfishes & lobsters",rank:"Infraorder",icon:"crayfish"}
+  {t:"Brachyura",en:"True crabs",rank:"Infraorder",icon:"crab",
+   desc:"Broad carapace, with a short abdomen folded beneath the body."},
+  {t:"Caridea",en:"Caridean shrimps",rank:"Infraorder",icon:"shrimp",
+   desc:"Second abdominal segment overlaps the segments before and after it."},
+  {t:"Astacidea",en:"Crayfishes & lobsters",rank:"Infraorder",icon:"crayfish",
+   desc:"First three pairs of legs end in claws, the first pair greatly enlarged."}
 ];
 /* cards are drawn below, once the specimen data exists (they link into the Archive) */
 
@@ -825,20 +824,14 @@ const DATA = [
 }, d, {imgs:d.imgs.map(k => PHOTO[k])}));
 const DASH = "—";
 
-/* ---------- research cards → archive, filtered by group ----------
-   Each row is built from the archive itself: the species held and the specimen count. */
+/* ---------- research cards → archive, filtered by group ---------- */
 document.getElementById("research-cards").innerHTML = RESEARCH.map(r => {
-  const items = DATA.filter(d => d.group === r.t), n = items.length;
-  const species = new Map();                       // scientific name → Korean name (shortest on record)
-  items.forEach(d => { if(!d.sci) return;
-    const ko = species.get(d.sci);
-    if(ko === undefined || (d.ko && (!ko || d.ko.length < ko.length))) species.set(d.sci, d.ko || ko || ""); });
+  const n = DATA.filter(d => d.group === r.t).length;
   return `
   <a class="rcard" href="#/archive/${r.t}" title="Archive에서 ${r.t} 표본 보기">
     <div class="rhead">${ICON[r.icon].replace("<svg ", '<svg class="ico" ')}
       <div><h3>${r.t}</h3><div class="en">${r.en}<span> · ${r.rank}</span></div></div></div>
-    <ul class="rspecies">${[...species].map(([sci, ko]) =>
-      `<li><i>${sci}</i>${ko ? `<span>${ko}</span>` : ""}</li>`).join("")}</ul>
+    ${r.desc ? `<p>${r.desc}</p>` : ""}
     <div class="more">${n} specimen${n === 1 ? "" : "s"} <i>→</i></div>
   </a>`; }).join("");
 const v = x => (x && String(x).trim()) ? x : DASH;
