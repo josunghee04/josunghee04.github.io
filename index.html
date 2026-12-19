@@ -202,15 +202,15 @@
   #research.on,#works.on{animation-fill-mode:backwards}
   .research{display:grid;grid-auto-rows:1fr;gap:16px}
   .rcard,.work-tabs{
-    --rim:inset 0 1px 1px #ffffff80,0 0 0 1px #4279940d;
-    border:1px solid #ffffff85;
-    background:linear-gradient(122deg,#ffffffd6,#f8fcff9e 65%,#ffffffbd);
-    -webkit-backdrop-filter:blur(9px) saturate(115%);backdrop-filter:blur(9px) saturate(115%);
-    box-shadow:var(--rim),0 5px 16px -10px #144b6b29}
+    --rim:inset 0 1px 1px #fffe,inset 0 -1px 2px #72bee626,0 0 0 1px #4787ab12;
+    border:1px solid #ffffffbe;
+    -webkit-backdrop-filter:blur(3px) saturate(130%);backdrop-filter:blur(3px) saturate(130%);
+    box-shadow:var(--rim),0 5px 16px -10px #2373a32b}
   .rcard{display:flex;align-items:center;gap:22px;padding:20px 32px;border-radius:26px;
+    background:linear-gradient(114deg,#ffffff9c,#ffffff36 42%,#d5f4ff33 74%,#ffffff82);
     transition:transform .3s,box-shadow .3s}
   .rmark{flex:none;display:grid;place-items:center;padding:12px;border-radius:20px;color:#18659f;
-    background:linear-gradient(145deg,#edf8ffbf,#d7edfab3);
+    background:radial-gradient(ellipse at 30% 0%,#fffe,transparent 48%),linear-gradient(145deg,#abe4ff66,#e4faff70 58%,#86d6ff66);
     box-shadow:var(--rim)}
   .rmark svg{width:44px;height:44px}
   .rcopy{flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -231,10 +231,10 @@
 
   /* Works: switch between publications and presentations. */
   #works .sec-head{flex-wrap:wrap}
-  .work-tabs{position:relative;display:grid;grid-template-columns:repeat(2,1fr);align-self:center;margin-left:8px;padding:4px;border-radius:100px}
+  .work-tabs{position:relative;display:grid;grid-template-columns:repeat(2,1fr);align-self:center;margin-left:8px;padding:4px;border-radius:100px;
+    background:rgba(255,255,255,.7)}
   .work-tabs::before{content:"";position:absolute;inset:4px auto 4px 4px;width:calc(50% - 4px);
-    background:linear-gradient(165deg,#205b77,#154961);
-    box-shadow:inset 0 1px 1px #daf6ff40,0 1px 3px #17517626;
+    background:var(--ink);
     border-radius:inherit;transition:transform .38s cubic-bezier(.22,.85,.27,1)}
   .work-tabs:has(#tab-pre[aria-selected="true"])::before{transform:translateX(100%)}
   .work-tabs button{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:34px;
@@ -242,6 +242,7 @@
     font:500 13px var(--sans);color:var(--ink-2);cursor:pointer;transition:color .22s;-webkit-tap-highlight-color:transparent}
   .work-tabs button:hover{color:var(--teal)}
   .work-tabs button[aria-selected="true"]{color:#fff}
+  .work-tabs button[aria-selected="true"] span{opacity:1}
   .work-tabs button:focus-visible{outline:2px solid var(--teal-2);outline-offset:1px}
   .work-tabs span{font-size:11.5px;opacity:.75;font-variant-numeric:tabular-nums}
   .works{--year-width:50px;--entry-gap:14px;
@@ -308,7 +309,7 @@
   }
   @media(max-width:560px){
     #works .sec-head{margin-bottom:16px}
-    .wm{margin-inline-start:calc(0px - var(--year-width) - var(--entry-gap));margin-top:10px}
+    .wm{margin-top:10px}
     .work-tabs{flex-basis:100%;margin-left:0}
     .work-tabs button{min-height:42px;padding-inline:6px;gap:5px;font-size:12px}
   }
@@ -805,11 +806,12 @@
     .rcard{gap:14px;min-height:clamp(92px,15dvh,132px);padding:16px}
     .rmark{padding:9px;border-radius:13px}
     .rmark svg{width:34px;height:34px}
-    .rcopy{display:block}
+    .rcopy{display:block;position:relative;padding-right:24px}
     .rhead{gap:9px}
     .rcard h3{font-size:24px}
     .rhead span{font-size:11px}
-    .rcard .more{justify-content:space-between;font-size:12px;margin-top:5px;line-height:1}
+    .rcard .more{font-size:12px;margin-top:5px;line-height:1;min-height:18px}
+    .rcard .more i{position:absolute;inset:0 0 0 auto;display:flex;align-items:center}
     .dl{grid-template-columns:max-content minmax(0,1fr);gap:15px 12px}
     .dl dd{overflow-wrap:anywhere}
     .tl-row{grid-template-columns:58px minmax(0,1fr);gap:12px}
@@ -840,6 +842,10 @@
     .rcard{padding:12px;gap:12px}
     .work-tabs button{font-size:11.5px}
     .works{padding-inline:16px}
+  }
+  @media(max-width:339px){
+    .works{--year-width:34px;--entry-gap:8px}
+    .wm{font-size:12px}
   }
   @media(max-width:900px) and (max-height:500px){
     .hero.page.on{min-height:178px}
@@ -1186,34 +1192,36 @@ async function go(n){
 document.addEventListener("visibilitychange", syncSlides);
 
 /* ---------- icons ---------- */
-const researchIcon = paths => `<svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+const researchIcon = paths => `<svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
 const bilateral = half => `${half}<g transform="translate(64 0) scale(-1 1)">${half}</g>`;
 // Five pairs of pereopods: show the near five in profile, or mirror one claw and four legs.
 const ICON = {
   shrimp:researchIcon(`
-    <path d="M5 16l13 3C34 12 54 19 56 34c1 9-5 15-14 17l-2-6c10-5 5-16-7-15-9 1-15-2-19-8Z"/>
-    <path d="M17 24C9 24 5 29 3 36m17-10C12 30 11 36 11 41M17 19Q14 9 4 7"/>
-    <circle cx="21" cy="22" r="1.9" fill="currentColor" stroke="none"/>
-    <path d="M39 18q-4 6-2 12M48 23q-5 3-6 8M55 31l-10 4M56 39l-10 1M52 46l-7-4"/>
-    <path d="M20 27l-3 5-4 2 M24 29l-3 6-5 3 M28 30l-3 7-5 4 M32 30l-2 8-5 5 M36 30l-1 8-4 5"/>
-    <path d="M40 45q-7-1-14 4l7 2-5 5q9 0 14-5m-9 0 8-3"/>`),
+    <path d="M7 17l10 2C32 9 55 17 57 34c1 9-6 16-15 17l-2-6c9-5 5-14-6-13-10 1-18-1-20-9Z"/>
+    <path d="M15 25Q7 24 4 33m12-5q-6 3-6 10M18 18Q15 9 6 9"/>
+    <circle cx="21" cy="23" r="2.6" fill="currentColor" stroke="none"/>
+    <path d="M39 16q-5 7-2 16M49 22q-6 3-7 11M56 31l-11 5M56 41l-11-1M51 47l-7-4"/>
+    <path d="M19 29q0 4-4 5 M23 31q0 4-4 6 M27.5 32q0 5-4 7 M32 32q0 5-3 8 M36.5 32q1 5-2 8"/>
+    <path d="M40 45q-12-1-13 6l7 1-4 5q9 1 12-6m-8 1 7-4"/>`),
   crab:researchIcon(`
-    <path d="M14 31l6-7 7-2h10l7 2 6 7-5 10q-13 9-26 0Z"/>
+    <path d="M13 34c0-8 8-12 19-12s19 4 19 12-9 13-19 13-19-5-19-13Z"/>
     ${bilateral(`
-      <circle cx="24" cy="20" r="1.9" fill="currentColor" stroke="none"/>
-      <path d="M16 33 8 29l2-6m5 1 4 2"/>
-      <path d="M16 23C6 26 2 17 7 9l5 8 6-6q4 7-2 12Z"/>
-      <path d="M16 34 7 33l-4 6m14-2-9 3-3 7m14-6-7 5-1 7m13-9-5 6 1 6"/>
-      <path d="M15 31l6 2 3 5"/>`)}`),
+      <circle cx="25" cy="20" r="2.8" fill="currentColor" stroke="none"/>
+      <path d="M14 31Q9 30 10 25"/>
+      <path d="M10 25C4.4 23.4 4.4 17 8.4 14.6l3.2 5.6 4.8-4c3.2 4.8-.8 10.4-6.4 8.8Z"/>
+      <path d="M13 34Q7 32 5 37 M14 38Q8 38 7 43 M17 42Q12 43 12 48 M22 45Q18 48 19 52"/>`)}`),
   crayfish:researchIcon(`
-    <path d="M32 11l3 6q5 2 4 15l-3 16h-8l-3-16q-1-13 4-15Z"/>
+    <path d="M32 12l3 5q8 2 6 15l-5 16h-8l-5-16q-2-13 6-15Z"/>
     ${bilateral(`
-      <path d="M30 15Q30 8 24 4M25 24l-9 5-4-8m13 8-9 6-6-4"/>
-      <path d="M12 21C5 20 4 11 12 5l-1 9 8-6c2 7-1 12-7 13Z"/>
-      <circle cx="27" cy="16" r="1.75" fill="currentColor" stroke="none"/>
-      <path d="m25 31-9 7-6 1m16-4-8 8-4 1m13-5-6 8-1 5"/>
-      <path d="M28 48q-6 4-6 9l7 1 3 3m-3-3 2-10"/>`)}
-    <path d="M25 29q7 4 14 0m-13 6q6 3 12 0m-11 6q5 2 10 0"/>`)
+      <path d="M30 15Q30 8 25 5"/>
+      <path d="M23 24Q15 27 14 22 M14 22C7.6 22 6.8 14 12.4 10l.8 6.4 5.6-4c2.4 4.8 0 9.6-4.8 9.6Z"/>
+      <circle cx="26" cy="18" r="2.5" fill="currentColor" stroke="none"/>
+      <path d="M23 29Q16 27 13 32"/>
+      <path d="M23.5 33.5Q17 33 14 38"/>
+      <path d="M25 38Q18 38 16.5 43.5"/>
+      <path d="M26 42Q20 43 20 48"/>
+      <path d="M28 48Q22 51 23 56Q27 59 32 58M31 48l-2 10"/>`)}
+    <path d="M23 31q9 4 18 0M24.5 36q7.5 3 15 0M26 41q6 2 12 0"/>`)
 };
 
 /* ---------- research ---------- */
