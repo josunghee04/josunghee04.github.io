@@ -13,7 +13,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=Lora:ital,wght@1,400&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="icon" href="assets/logo.webp">
@@ -90,20 +90,49 @@
   nav a:hover{transform:translateY(-3px)}
   nav a:hover{color:var(--ink)}
   nav a.on{color:var(--ink);border-color:var(--coral)}
-  @media(max-width:900px), (hover:none) and (max-height:500px){
-    .bar{flex-wrap:wrap;padding:12px 20px 9px;gap:2px}
-    nav a[href="#/home"]{display:none}
-    nav{width:100%;margin:8px 0 0;gap:18px;font-size:13px;overflow-x:auto;padding-bottom:3px;
-      scrollbar-width:none;-ms-overflow-style:none}
-    nav::-webkit-scrollbar{display:none}
-    nav a{white-space:nowrap}
+  .menu-toggle{display:none}
+  @media(max-width:900px){
+    .bar{flex-wrap:wrap;gap:4px 16px;padding:8px 18px}
+    nav{flex-wrap:wrap;gap:2px 16px;font-size:13px}
+  }
+  @media(max-width:640px) and (pointer:fine){
+    nav{width:100%;justify-content:space-between;gap:2px 8px;font-size:12px}
+  }
+  /* Phone-sized touch screens, including landscape. */
+  @media(pointer:coarse) and (max-width:640px),
+        (pointer:coarse) and (max-width:1000px) and (max-height:500px){
+    .bar{flex-wrap:nowrap;padding:7px 14px 7px 18px;gap:8px}
+    .menu-toggle{display:grid;place-content:center;gap:5px;width:44px;height:44px;margin-left:auto;
+      border:0;border-radius:50%;background:transparent;color:var(--ink);cursor:pointer}
+    .menu-toggle span{width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
+    .menu-toggle[aria-expanded="true"]{background:var(--wash)}
+    .menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+    .menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+    .menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+    nav{display:none;position:absolute;top:calc(100% + 6px);right:14px;width:min(178px,100vw - 28px);
+      max-height:calc(100dvh - var(--hh,60px) - 18px);overflow-y:auto;overscroll-behavior:contain;
+      gap:2px;padding:6px;border-radius:18px;background:var(--paper);border:1px solid var(--line-soft);
+      box-shadow:0 10px 32px -12px #0c2a3452;font-size:12px;letter-spacing:.02em;color:var(--ink-2)}
+    .menu-toggle[aria-expanded="true"] + nav{display:grid;animation:pagein .18s ease-out}
+    nav a{display:flex;align-items:center;justify-content:space-between;padding:0 14px;min-height:44px;
+      white-space:nowrap;border:0;border-radius:12px}
+    nav a:hover{transform:none;background:#f4f9fc}
+    nav a.on{background:var(--wash);font-weight:600}
+    nav a.on::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--coral)}
+    .menu-toggle:focus-visible,nav a:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+  }
+  @media(pointer:coarse) and (max-width:1000px) and (max-height:420px){
+    nav{grid-template-columns:repeat(2,1fr);width:min(280px,100vw - 28px)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .menu-toggle span{transition:none}
+    .menu-toggle[aria-expanded="true"] + nav{animation:none}
   }
   @media(max-width:460px){
-    .bar{padding:11px 14px 8px}
+    .bar{padding:6px 10px 6px 14px}
     .mark{font-size:11.5px;gap:8px}
     .mark .logo{width:30px;height:30px}
     .mark small{font-size:8.5px;letter-spacing:.12em}
-    nav{gap:11px;font-size:11.5px;justify-content:space-between}
     .sec-head h2{font-size:26px}
     .sec-head p{font-size:9px;letter-spacing:.16em}
     .sec-ico{width:26px;height:26px}
@@ -207,10 +236,11 @@
     -webkit-backdrop-filter:blur(3px) saturate(130%);backdrop-filter:blur(3px) saturate(130%);
     box-shadow:var(--rim),0 5px 16px -10px #2373a32b}
   .rcard{display:flex;align-items:center;gap:22px;padding:20px 32px;border-radius:26px;
-    background:linear-gradient(114deg,#ffffff9c,#ffffff36 42%,#d5f4ff33 74%,#ffffff82);
+    background:linear-gradient(114deg,#fffffff5,#ffffffd9 54%,#f9fcffcf);
+    box-shadow:var(--rim),0 6px 16px -10px #28445440;
     transition:transform .3s,box-shadow .3s}
   .rmark{flex:none;display:grid;place-items:center;padding:12px;border-radius:20px;color:#18659f;
-    background:radial-gradient(ellipse at 30% 0%,#fffe,transparent 48%),linear-gradient(145deg,#abe4ff66,#e4faff70 58%,#86d6ff66);
+    background:radial-gradient(ellipse at 30% 0%,#fffe,transparent 48%),linear-gradient(145deg,#e4f4fc,#f5fbff 58%,#d7edfa);
     box-shadow:var(--rim)}
   .rmark svg{width:44px;height:44px}
   .rcopy{flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -270,7 +300,7 @@
   .wm > span{display:inline-block;max-width:100%;vertical-align:top}
   .wm > span + span::before{content:" · ";white-space:pre}
   @container (min-width:550px){
-    .wm > span{font-size:min(1em,2.27cqi)}
+    .wm > span{font-size:min(1em,2.2cqi)}
   }
   @container (max-width:549px){
     .wm > span:last-child{display:block}
@@ -281,6 +311,7 @@
     .wm > span + span::before{content:none}
   }
   .wm b{font-weight:600;color:var(--ink)}
+  .wm sup{margin-left:.12em;font-size:.75em;line-height:0;font-weight:600;color:#000}
   .wm i{font-style:normal;font-weight:500;color:var(--ink)}
   /* Let the abstract use the space below the year. */
   .wintro{margin-inline-start:calc(0px - var(--year-width) - var(--entry-gap));
@@ -309,11 +340,25 @@
     .wphotos{grid-column:1 / -1;margin:18px auto 0;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,360px)}
     .wintro p{text-align:left}
   }
+  @media(max-width:900px), (hover:none) and (max-height:500px){
+    #works .sec-head{align-items:center;flex-wrap:nowrap}
+    #works .sec-ico{margin-bottom:0}
+    .work-tabs{margin-left:auto}
+    .work-tabs button{min-height:36px;padding-inline:12px;gap:6px;white-space:nowrap}
+    .work-tabs button::after{content:"";position:absolute;inset:-4px 0}
+  }
   @media(max-width:560px){
-    #works .sec-head{margin-bottom:16px}
+    #works .sec-head{gap:8px;margin-bottom:16px}
     .wm{margin-top:10px}
-    .work-tabs{flex-basis:100%;margin-left:0}
-    .work-tabs button{min-height:42px;padding-inline:6px;gap:5px;font-size:12px}
+    .work-tabs button{padding-inline:clamp(5px,5vw - 13px,12px);gap:4px;font-size:12px}
+    .work-tabs span{font-size:11px}
+  }
+  @media(max-width:389px){
+    #works .sec-ico{width:26px;height:26px}
+    #works .sec-head h2{font-size:28px}
+  }
+  @media(max-width:359px){
+    #works .sec-ico{display:none}
   }
   @media(min-width:821px){
     /* The text sets the row height. Fit a single poster without cropping or stretching it. */
@@ -433,8 +478,6 @@
   }
   @media(min-width:560px) and (max-width:900px) and (orientation:landscape),
         (min-width:901px) and (hover:none) and (max-height:500px){
-    .bar{flex-wrap:nowrap;padding:6px 16px;gap:12px}
-    .bar nav{width:auto;margin:0 0 0 auto}
     #fieldwork.on{height:calc(100dvh - var(--hh,100px))}
     .field{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:0;max-width:none;flex:0 1 auto;min-height:0}
     .mapfig{display:grid;grid-column:1;container-type:normal}
@@ -540,8 +583,9 @@
   .card-body{padding:16px 17px 16px}
   .ko{font-size:15.5px;font-weight:600;letter-spacing:-.01em;color:var(--faint)}
   .taxon,.rcard h3,.sci,.panel-top h3,.card-meta .tag{font-family:var(--serif);font-weight:400;font-style:normal}
-  .sci:not(.ph),.panel-top h3:not(.ph),.taxon.italic{font-style:italic}
-  .sci{font-size:18px;line-height:1.35;color:var(--ink);margin-top:2px}
+  .sci:not(.ph),.panel-top h3:not(.ph),.taxo .taxon.italic{
+    font-family:"Lora",var(--serif);font-style:italic}
+  .sci{font-size:17px;line-height:1.35;color:var(--ink);margin-top:2px}
   .sci.ph{color:var(--faint)}
   .sci.ph .kname,.kname.ph{color:var(--faint)}
   .kname{font-family:var(--sans);font-style:normal;font-size:12.5px;color:var(--ink-2);
@@ -628,7 +672,7 @@
     font-size:12px;color:var(--ink-2);padding:6px 14px;cursor:pointer;transition:.2s;letter-spacing:.03em}
   .closebtn:hover{border-color:var(--teal-2);color:var(--teal)}
   .panel-top .spec{font-size:10.5px;letter-spacing:.2em;color:var(--muted);margin:0 0 12px;font-weight:600}
-  .panel-top h3{margin:0;font-size:36px;letter-spacing:.005em;color:var(--ink);line-height:1.2}
+  .panel-top h3{margin:0;font-size:32px;letter-spacing:.005em;color:var(--ink);line-height:1.25}
   .panel-top h3.ph{color:var(--faint)}
   .panel-top .auth{font-size:11.5px;color:var(--faint);margin-top:6px}
   .panel-body{overflow-y:auto;padding:30px 36px 48px;flex:1}
@@ -686,7 +730,6 @@
     .sec-head h2{font-size:calc(25px + var(--u)*.048)}
     .sec-ico{width:calc(26px + var(--u)*.025);height:calc(26px + var(--u)*.025);margin-bottom:calc(3px + var(--u)*.015)}
     .sec-head p{margin-bottom:calc(4px + var(--u)*.015)}
-    .sci{font-size:16.5px}
     .profile{padding-top:calc(16px + var(--u)*.07);padding-bottom:calc(16px + var(--u)*.07)}
     .bio{margin-bottom:calc(14px + var(--u)*.05)}
     .tl + .tl{margin-top:calc(14px + var(--u)*.05)}
@@ -731,7 +774,7 @@
     .rcard h3{font-size:24px}
     .thumb{height:var(--thumb,calc(56px + var(--u)*.225))}
     .search kbd{display:none}          /* the search field is narrow here: leave the room to the placeholder */
-    .sci{font-size:15px}               /* narrower cards: keep two-word names on one line */
+    .sci{font-size:16px}
     .profile{grid-template-columns:.92fr 1.08fr;gap:32px;padding:calc(12px + var(--u)*.07) 28px}
   }
   @media(min-width:821px) and (max-width:1199px){
@@ -826,7 +869,7 @@
     .spec-no{top:8px;left:10px}
     .pcount{top:6px;right:8px}
     .card-body{display:flex;flex-direction:column;padding:9px 11px 12px}
-    .card-body .sci{font-size:16px;line-height:1.18;margin:0 0 8px}
+    .card-body .sci{font-size:clamp(16px,4.2vw,17px);line-height:1.3;margin:0 0 8px}
     .card-meta{margin-top:auto;flex-wrap:wrap;gap:5px}
     .card-meta .tag{padding:3px 7px;margin-left:auto}
   }
@@ -871,10 +914,6 @@
 
   /* ---------- touch layout (≤900px): tap targets about 40px or more, labels 10.5px or more ---------- */
   @media(max-width:900px), (hover:none) and (max-height:500px){
-    /* header menu: looks the same, but each link is ~42px tall and 10px wider to tap */
-    nav{width:calc(100% + 10px);margin:0 -5px;gap:8px;padding-bottom:0}
-    nav a{position:relative;padding:13px 5px 9px;border-bottom:0}
-    nav a.on::after{content:"";position:absolute;left:5px;right:5px;bottom:2px;height:2px;border-radius:2px;background:var(--coral)}
     /* archive controls */
     #archive{padding:12px 18px 64px}
     #archive .sec-head{margin-bottom:0}
@@ -901,9 +940,6 @@
     .metaline{font-size:11px}
   }
   @media(max-width:460px){
-    nav{width:calc(100% + 8px);margin:0 -4px;gap:1px;font-size:13px}
-    nav a{padding-left:4px;padding-right:4px}
-    nav a.on::after{left:4px;right:4px}
     .mark small{font-size:10px;letter-spacing:.1em}
     .sec-head{gap:12px}
     .sec-head p{font-size:10px;letter-spacing:.1em;margin-bottom:6px}
@@ -916,7 +952,6 @@
     .chip{padding-inline:2px;gap:3px;font-size:11.5px}
     .chip .taxon{font-size:13px}
   }
-  @media(max-width:350px){nav{font-size:11.5px}}
   /* Keep the home footer on one line, with individual touch targets for the links. */
   @media(max-width:640px){
     body.home footer{flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap;
@@ -971,7 +1006,10 @@
       <img class="logo" src="assets/logo.webp" alt="Jo Sunghee logo">
       <div>JO SUNGHEE<small>EVOSYS LAB · JBNU</small></div>
     </a>
-    <nav id="nav">
+    <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav" aria-label="주 메뉴">
       <a href="#/home">Home</a>
       <a href="#/profile">Profile</a>
       <a href="#/research">Research</a>
@@ -1144,7 +1182,7 @@
 
 <script>
 /* ---------- hero slideshow ---------- */
-const HERO = ["assets/home/1.webp","assets/home/2.webp","assets/home/3.webp","assets/home/4.webp","assets/home/5.webp","assets/home/6.webp","assets/home/7.webp"];
+const HERO = ["assets/home/5.webp","assets/home/2.webp","assets/home/3.webp","assets/home/4.webp","assets/home/1.webp","assets/home/6.webp","assets/home/7.webp"];
 const slidesEl = document.getElementById("slides"), dotsEl = document.getElementById("dots");
 HERO.forEach((_,i) => {
   const s = new Image();
@@ -1231,14 +1269,14 @@ const RESEARCH = [
      { year:2026, date:"2026-10-30", title:"원제목", titleKo:"우리말 제목", authors:"Sung Hee Jo, Jin-Ho Park",
        venue:"학회·학술지 이름", note:"포스터 발표", link:"https://…", intro:"소개 글",
        poster:{f:"포스터 파일이름", alt:"설명"}, photos:[{f:"파일이름", alt:"사진 설명"}] }      (photos live in the works/ folder: NAME.webp and NAME-s.webp)
-   Your own name in authors (any spelling in ME) is shown in bold. */
+   Authors with a role and names matching ME are shown in bold. */
 const WORKS = {
   pub: [],
   pre: [
     { year:2026, date:"2026-10-30",
       title:"Freshwater Decapod Crustaceans of Korea: A Faunal Review and Identification Keys",
       titleKo:"한국의 담수 십각류: 동물상 검토와 검색표",
-      authors:"Sung Hee Jo, Jin-Ho Park",
+      authors:[{name:"Sung Hee Jo",role:"P"},{name:"Jin-Ho Park",role:"C"}],
       venue:"한국동물분류학회 2026년 추계학술발표대회", note:"포스터 발표",
       intro:"Decapoda is a highly diverse group of crustaceans, comprising more than 15,000 species worldwide. Decapods inhabit a wide range of aquatic habitats, from marine to freshwater environments. Freshwater decapod crustaceans, including shrimps, crayfish, and crabs, play important ecological roles in inland aquatic ecosystems and exhibit a range of life-history strategies. In Korea, a synthesis of occurrence records and diagnostic morphology can support faunal surveys and taxonomic identification. In this study, freshwater decapods were defined as species that regularly inhabit freshwater during their juvenile or adult stages, irrespective of their larval habitat. We reviewed published records to compile available taxonomic information on these taxa. Identification keys to the families and genera are provided, together with photographs and descriptions of diagnostic morphological characters. This synthesis provides a practical taxonomic reference for future faunistic surveys and biodiversity research in Korean freshwater ecosystems.",
       poster:{f:"kssz2026-poster", alt:"발표 포스터: Freshwater Decapod Crustaceans of Korea"} }
@@ -1280,6 +1318,13 @@ workTabs.forEach((button, i) => {
     workTabs[next].focus();
   };
 });
+function workAuthors(authors){
+  const formatName = name => escH(name).replace(meRe, "<b>$&</b>");
+  if(!Array.isArray(authors)) return formatName(authors || "");
+  return authors.map(({name, role}) =>
+    role ? `<b>${escH(name)}</b><sup>${escH(role)}</sup>` : formatName(name)
+  ).join(", ");
+}
 function drawWorks(k){
   const list = WLIST[k] = WORKS[k].map(w => typeof w === "string" ? {title:w} : w)
     .sort((a,b) => String(b.date || b.year || "").localeCompare(String(a.date || a.year || "")));
@@ -1288,7 +1333,7 @@ function drawWorks(k){
     /* pictures of an entry: its poster first (shown larger), then the photos */
     w.pics = (w.poster ? [Object.assign({poster:true}, w.poster)] : []).concat(w.photos || []);
     const when = [w.date ? fDate(w.date) : "", escH(w.note || "")].filter(Boolean).join(" · ");
-    const meta = [escH(w.authors || "").replace(meRe, "<b>$&</b>"),
+    const meta = [workAuthors(w.authors),
                   w.venue ? `<i>${escH(w.venue)}</i>` : "", when]
       .filter(Boolean).map(part => `<span>${part}</span>`).join("");
     const title = w.link ? `<a class="wt" href="${escH(w.link)}" target="_blank" rel="noopener">${escH(w.title)}</a>`
@@ -1790,7 +1835,32 @@ document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
 
 /* ---------- header height → --hh (the archive controls stick right below the header) ---------- */
 const hdrEl = document.querySelector("header");
-const setHH = () => document.documentElement.style.setProperty("--hh", Math.floor(hdrEl.getBoundingClientRect().height) + "px");
+const menuButton = hdrEl.querySelector(".menu-toggle");
+const menuOpen = () => menuButton.getAttribute("aria-expanded") === "true";
+function setMenu(open){
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+}
+menuButton.addEventListener("click", () => setMenu(!menuOpen()));
+hdrEl.addEventListener("click", e => {
+  if(e.target.closest("a")) setMenu(false);
+});
+document.addEventListener("pointerdown", e => {
+  if(menuOpen() && !hdrEl.contains(e.target)) setMenu(false);
+});
+document.addEventListener("focusin", e => {
+  if(menuOpen() && !hdrEl.contains(e.target)) setMenu(false);
+});
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape" && menuOpen()){
+    setMenu(false);
+    menuButton.focus();
+  }
+});
+function setHH(){
+  if(menuOpen() && !menuButton.offsetWidth) setMenu(false);
+  document.documentElement.style.setProperty("--hh", Math.floor(hdrEl.getBoundingClientRect().height) + "px");
+}
 setHH();
 if(window.ResizeObserver) new ResizeObserver(setHH).observe(hdrEl);
 else addEventListener("resize", setHH);
@@ -2051,12 +2121,18 @@ addEventListener("dragstart", e => { if(e.target.closest && e.target.closest(PHO
 const PAGES = ["home","profile","research","works","fieldwork","archive"];
 const links = [...document.querySelectorAll("#nav a")];
 function show(route){
+  setMenu(false);
   let [id, sub] = route.split("/");
   if(!PAGES.includes(id)) id = "home";
   /* a page change never leaves a specimen panel or photo open on top of the new page */
   if(lb.classList.contains("open") || panel.classList.contains("open")){ closeLB(true); closePanel(true); layers = 0; }
   document.querySelectorAll(".page").forEach(el => el.classList.toggle("on", el.id === id));
-  links.forEach(l => l.classList.toggle("on", l.getAttribute("href") === "#/" + id));
+  links.forEach(l => {
+    const current = l.getAttribute("href") === "#/" + id;
+    l.classList.toggle("on", current);
+    if(current) l.setAttribute("aria-current", "page");
+    else l.removeAttribute("aria-current");
+  });
   const page = document.getElementById(id);
   page.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
   page.querySelectorAll(".sea .fill").forEach(f => f.style.width = f.dataset.w + "%");
