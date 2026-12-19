@@ -201,7 +201,7 @@
   /* Release the opacity animation layer so the glass can blur the page background. */
   #research.on,#works.on{animation-fill-mode:backwards}
   .research{display:grid;grid-auto-rows:1fr;gap:16px}
-  .rcard,.work-tabs{
+  .rcard,.work-tabs,.chips{
     --rim:inset 0 1px 1px #fffe,inset 0 -1px 2px #72bee626,0 0 0 1px #4787ab12;
     border:1px solid #ffffffbe;
     -webkit-backdrop-filter:blur(3px) saturate(130%);backdrop-filter:blur(3px) saturate(130%);
@@ -229,22 +229,24 @@
     .rmark{padding:8px}
   }
 
-  /* Works: switch between publications and presentations. */
+  /* Shared pill for the Works tabs and Archive filters. */
   #works .sec-head{flex-wrap:wrap}
-  .work-tabs{position:relative;display:grid;grid-template-columns:repeat(2,1fr);align-self:center;margin-left:8px;padding:4px;border-radius:100px;
+  .work-tabs{display:grid;grid-template-columns:repeat(2,1fr);align-self:center;margin-left:8px}
+  .work-tabs,.chips{position:relative;padding:4px;border-radius:100px;
     background:rgba(255,255,255,.7)}
-  .work-tabs::before{content:"";position:absolute;inset:4px auto 4px 4px;width:calc(50% - 4px);
-    background:var(--ink);
+  .work-tabs::before,.chips::before{content:"";position:absolute;inset:4px auto 4px 4px;width:calc(50% - 4px);
+    background:var(--ink);pointer-events:none;
     border-radius:inherit;transition:transform .38s cubic-bezier(.22,.85,.27,1)}
   .work-tabs:has(#tab-pre[aria-selected="true"])::before{transform:translateX(100%)}
-  .work-tabs button{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:34px;
+  .chips::before{left:0;width:var(--chip-width,0px);transform:translateX(var(--chip-left,0px));transition-property:transform,width}
+  .work-tabs button,.chip{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:34px;
     border:0;border-radius:inherit;padding:8px 16px;background:transparent;
     font:500 13px var(--sans);color:var(--ink-2);cursor:pointer;transition:color .22s;-webkit-tap-highlight-color:transparent}
-  .work-tabs button:hover{color:var(--teal)}
-  .work-tabs button[aria-selected="true"]{color:#fff}
-  .work-tabs button[aria-selected="true"] span{opacity:1}
-  .work-tabs button:focus-visible{outline:2px solid var(--teal-2);outline-offset:1px}
-  .work-tabs span{font-size:11.5px;opacity:.75;font-variant-numeric:tabular-nums}
+  .work-tabs button:hover,.chip:hover{color:var(--teal)}
+  .work-tabs button[aria-selected="true"],.chip[aria-pressed="true"]{color:#fff}
+  .work-tabs button[aria-selected="true"] span,.chip[aria-pressed="true"] .n{opacity:1}
+  .work-tabs button:focus-visible,.chip:focus-visible{outline:2px solid var(--teal-2);outline-offset:1px}
+  .work-tabs span,.chip .n{font-size:11.5px;opacity:.75;font-variant-numeric:tabular-nums}
   .works{--year-width:50px;--entry-gap:14px;
     background:rgba(255,255,255,.96);border:1px solid var(--line-soft);border-radius:20px;padding:8px 42px}
   .wcol{padding:28px 0}
@@ -253,7 +255,7 @@
   #works-pub{--from:-14px}
   @keyframes work-in{from{opacity:0;transform:translateX(var(--from,14px))}}
   @media(prefers-reduced-motion:reduce){
-    .work-tabs::before,.work-tabs button,.reveal,.rcard,.rcard .more i{transition:none}
+    .work-tabs::before,.work-tabs button,.chips::before,.chip,.reveal,.rcard,.rcard .more i{transition:none}
     .rcard:hover,.rcard:hover .more i{transform:none}
     .page.on,.wcol:not([hidden]){animation:none}
   }
@@ -461,12 +463,9 @@
   .search input::placeholder{color:var(--faint)}
   .search kbd{font-family:inherit;font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 6px}
   .filters{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;align-items:center}
-  .chips{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
-  .chip{border:1px solid var(--line);background:var(--paper);color:var(--ink-2);font-family:inherit;
-    font-size:12.5px;padding:6px 14px;border-radius:100px;cursor:pointer;transition:.18s}
-  .chip:hover{border-color:var(--teal-2);color:var(--teal)}
-  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-  .chip .n{opacity:.5;margin-left:6px;font-size:11px}
+  .chips{display:flex}
+  .chip{flex:1 0 auto;gap:6px;padding:6px 13px;white-space:nowrap}
+  .chip .taxon{font-size:15px}
   .sortwrap{margin-left:auto;display:flex;align-items:center;gap:8px}
   .sortwrap .lbl{font-size:11px;color:var(--muted);letter-spacing:.06em}
   .dd{position:relative}
@@ -765,11 +764,9 @@
     .witem:has(.wintro) .wphotos:has(.wposter:only-child){width:clamp(188px,calc(50vw - 255px),280px)}
     .wintro p{line-height:1.5}
   }
-  /* Widen the Fieldwork header and columns together, keeping the photos at 16:9. */
+  /* Only the Fieldwork content widens. Navigation stays aligned across pages. */
   @media(min-width:1250px) and (min-height:700px){
-    body:has(#fieldwork.on){--field-width:min(90vw,160vh,1440px)}
-    body:has(#fieldwork.on) .bar{max-width:calc(var(--field-width) + 56px)}
-    #fieldwork.on > *{max-width:var(--field-width)}
+    #fieldwork.on > *{max-width:min(90vw,160vh,1440px)}
   }
   @media(min-width:1400px) and (min-height:880px){
     #fieldwork.on{padding-bottom:5px}
@@ -790,14 +787,14 @@
     .profile > div:last-child{order:-1}
     .who{margin-bottom:20px;padding-bottom:20px}
   }
-  @media(max-width:640px){
-    /* archive: one tidy row of group chips, sort on its own line, shorter cards */
+  /* Keep the sort row in place when the selected group changes the result text. */
+  @media(max-width:760px){
     .filters{flex-flow:column nowrap;align-items:stretch;gap:10px}
-    .chips{flex-wrap:nowrap;gap:5px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
-    .chips::-webkit-scrollbar{display:none}
-    .chip{flex:none;font-size:11.5px;padding:5px 10px;white-space:nowrap}
-    .chip .n{margin-left:4px;font-size:10.5px}
+    .chip{font-size:12px;padding-inline:4px;gap:4px}
+    .chip .taxon{font-size:14px}
     .sortwrap{margin-left:0;justify-content:flex-end}
+  }
+  @media(max-width:640px){
     .grid{gap:14px}
     .thumb{height:118px}
     .card-body{padding:11px 15px 13px}
@@ -884,8 +881,8 @@
     #archive .controls{padding-top:10px}
     .search input{font-size:16px;padding:12px 0}     /* under 16px, iOS zooms the page when the field is tapped */
     .search input::placeholder{font-size:14.5px}
-    .chips{padding:4px 0;margin:-4px 0}
-    .chip,.dd-btn{position:relative;padding-top:9.5px;padding-bottom:9.5px}
+    .chip{min-height:40px}
+    .dd-btn{position:relative;padding-top:9.5px;padding-bottom:9.5px}
     .chip::after,.dd-btn::after{content:"";position:absolute;inset:-4px 0}
     .dd-menu button{padding:12px}
     /* specimen panel */
@@ -903,9 +900,6 @@
     .chip .n{font-size:11px}
     .metaline{font-size:11px}
   }
-  @media(max-width:640px){
-    .chip{font-size:12px}
-  }
   @media(max-width:460px){
     nav{width:calc(100% + 8px);margin:0 -4px;gap:1px;font-size:13px}
     nav a{padding-left:4px;padding-right:4px}
@@ -919,8 +913,8 @@
     footer{font-size:min(11px,calc((100vw - 56px)/29.9));letter-spacing:0}
   }
   @media(max-width:360px){
-    .chip{padding-inline:6px;font-size:11.5px}
-    .chip .n{margin-left:3px}
+    .chip{padding-inline:2px;gap:3px;font-size:11.5px}
+    .chip .taxon{font-size:13px}
   }
   @media(max-width:350px){nav{font-size:11.5px}}
   /* Keep the home footer on one line, with individual touch targets for the links. */
@@ -1433,15 +1427,35 @@ function mk(key, n, label = key){
   b.className = "chip"; b.type = "button"; b.dataset.k = key;
   b.setAttribute("aria-pressed", key === active);
   b.innerHTML = (key === "All" ? label : `<span class="taxon">${label}</span>`) + `<span class="n">${n}</span>`;
-  b.onclick = () => { active = key; render();
-    [...fEl.querySelectorAll(".chip")].forEach(c => c.setAttribute("aria-pressed", c.dataset.k === active)); };
+  b.onclick = () => { selectGroup(key); render(); };
   return b;
 }
 const chipsEl = document.createElement("div");
 chipsEl.className = "chips";
+chipsEl.setAttribute("role", "group");
+chipsEl.setAttribute("aria-label", "표본 분류");
 fEl.appendChild(chipsEl);
 chipsEl.appendChild(mk("All", DATA.length));
 GROUPS.forEach(g => chipsEl.appendChild(mk(g, DATA.filter(d => d.group === g).length)));
+function selectGroup(key){
+  active = key;
+  for(const chip of chipsEl.children) chip.setAttribute("aria-pressed", chip.dataset.k === key);
+  alignGroup();
+}
+function alignGroup(){
+  const chip = chipsEl.querySelector('[aria-pressed="true"]');
+  if(!chip.offsetWidth) return;
+  chipsEl.style.setProperty("--chip-left", chip.offsetLeft + "px");
+  chipsEl.style.setProperty("--chip-width", chip.offsetWidth + "px");
+}
+// Label widths can change when the serif font loads or the viewport changes.
+if(window.ResizeObserver){
+  const observer = new ResizeObserver(alignGroup);
+  for(const chip of chipsEl.children) observer.observe(chip);
+}else{
+  addEventListener("resize", alignGroup);
+  document.fonts?.ready.then(alignGroup);
+}
 const sw = document.createElement("div");
 sw.className = "sortwrap";
 const SORTS = [["asc","Specimen no. ↑"],["desc","Specimen no. ↓"]];
@@ -2048,10 +2062,7 @@ function show(route){
   page.querySelectorAll(".sea .fill").forEach(f => f.style.width = f.dataset.w + "%");
   if(id === "archive"){
     const g = sub && GROUPS.find(x => x.toLowerCase() === decodeURIComponent(sub).toLowerCase());
-    if(g){
-      active = g;
-      [...fEl.querySelectorAll(".chip")].forEach(c => c.setAttribute("aria-pressed", c.dataset.k === active));
-    }
+    selectGroup(g || active);
     render();
   }
   document.body.classList.toggle("home", id === "home");
