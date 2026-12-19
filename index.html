@@ -280,8 +280,8 @@
   #research::before{content:none}
   #research.on{display:flex;flex-direction:column}
   /* 남는 높이 안에서만 목록을 위로 올린다. */
-  #research::after{content:"";flex:0 1 60px}
-  .research{--rule:1px solid #cbdde7;width:100%;margin:auto;border-bottom:var(--rule)}
+  #research::after{content:"";flex:0 1 50px}
+  .research{--rule:1px solid #cbdde7;width:100%;margin:auto;padding-top:10px;border-bottom:var(--rule)}
   .research-order{display:flex;align-items:baseline;gap:14px;margin:0 0 clamp(12px,2dvh,22px);
     font:500 clamp(24px,3.7dvh,38px)/1.2 var(--serif);color:var(--ink)}
   .research-order span{font:400 clamp(14px,1.9dvh,18px)/1.4 var(--sans);color:#486779}
@@ -328,7 +328,7 @@
     background:var(--glass-face);pointer-events:none;box-shadow:var(--glass-shadow);
     border-radius:inherit;transition:transform .38s cubic-bezier(.22,.85,.27,1)}
   .work-tabs:has(#tab-pre[aria-selected="true"])::before{transform:translateX(100%)}
-  .chips::before{left:0;width:var(--chip-width,0px);transform:translateX(var(--chip-left,0px));transition-property:transform,width}
+  .chips::before{inset:3px auto 3px 0;width:var(--chip-width,0px);transform:translateX(var(--chip-left,0px));transition-property:transform,width}
   .work-tabs button,.chip{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:34px;
     border:0;border-radius:inherit;padding:8px 16px;background:transparent;
     font:500 13px var(--sans);color:#243740;cursor:pointer;transition:color .22s;-webkit-tap-highlight-color:transparent}
@@ -525,7 +525,7 @@
   .pin[data-side="w"] span{left:auto;right:100%}
   .map-fallback .pin{width:44px;height:44px;transform:translate(-50%,-50%)}
   .mapfig figcaption{margin-top:9px;font-size:10.5px;letter-spacing:.04em;color:var(--ink-2);opacity:.8;text-align:right}
-  .mapfig figcaption span + span::before{content:" · "}
+  .mapfig figcaption:empty{display:none}
   @media(max-width:900px), (hover:none) and (max-height:500px){
     /* The map takes the space left by the heading and site card. */
     #fieldwork.on{display:flex;flex-direction:column;min-height:calc(100dvh - var(--hh,100px));padding:12px 18px 16px}
@@ -534,7 +534,6 @@
     .mapfig{display:flex;flex-direction:column;order:-1;flex:1 0 auto;container-type:inline-size}
     .mapbox{flex:1 0 170px;max-height:110cqw}
     .mapfig figcaption{text-align:center;line-height:1.4;margin-top:6px}
-    .mapfig figcaption span{display:inline-block}
     .fside{flex:none;container-type:inline-size}
     .fphotos{aspect-ratio:auto;height:clamp(70px,40dvh - 160px,250px)}
     .fbody{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:12px;padding:10px 16px 13px}
@@ -548,7 +547,7 @@
     @container (max-width:350px){
       .fbody{column-gap:8px;padding-inline:12px}
       .fbody h3{font-size:18px}
-      .fk span,.mapfig figcaption span + span::before{display:none}
+      .fk span{display:none}
       .pin span{padding-inline:5px}
       .fmeta{column-gap:10px}
       .fmeta .fspecies{min-height:3.1em;align-content:center}
@@ -597,17 +596,16 @@
   .search input::placeholder{color:#6f8b9a}
   .search kbd{font-family:inherit;font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 6px}
   .filters{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;align-items:center}
-  .chips{display:flex}
-  .chip{flex:1 0 auto;gap:6px;padding:4px 13px;white-space:nowrap;font-size:17px;line-height:1.15}
-  .chip .taxon{font-size:19px}
-  .chip .n{font-size:15.5px}
-  .sortwrap{margin-left:auto;display:flex;align-items:center;gap:8px}
-  .sortwrap .lbl{font-size:15px;color:var(--muted);letter-spacing:.06em}
+  .chips{display:flex;padding:3px}
+  .chip{flex:1 0 auto;min-height:28px;gap:5px;padding:3px 10px;white-space:nowrap;font-size:15px;line-height:1.15}
+  .chip .taxon{font-size:17px}
+  .chip .n{font-size:13px}
+  .sortwrap{margin-left:auto;display:flex;align-items:center;gap:6px}
+  .sortwrap .lbl{font-size:13px;color:var(--muted);letter-spacing:.06em}
   .dd{position:relative}
-  .dd-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);
-    color:var(--ink-2);font-family:inherit;font-size:16.5px;line-height:19px;padding:4px 12px 4px 14px;border-radius:100px;
+  .dd-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;border:1px solid var(--card-line);background:var(--paper);
+    color:var(--ink-2);font-family:inherit;font-size:13.5px;line-height:19px;padding:4px 10px 4px 12px;border-radius:100px;
     cursor:pointer;transition:.18s;white-space:nowrap}
-  #archive .dd-btn{min-height:40px;border-color:var(--card-line);font-size:15px}
   #archive .dd-btn:hover,.dd-btn[aria-expanded="true"]{border-color:var(--teal-2);color:var(--teal)}
   .dd-btn:focus-visible{outline:2px solid var(--teal-2);outline-offset:2px}
   .dd-btn svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
@@ -619,7 +617,7 @@
   /* visibility flips at once on open, so the selected option can take focus straight away */
   .dd.open .dd-menu{opacity:1;visibility:visible;transform:none;transition:opacity .16s,transform .2s,visibility 0s}
   .dd-menu button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;border:0;
-    background:none;font-family:inherit;font-size:16.5px;color:var(--ink-2);padding:7px 10px;border-radius:9px;
+    background:none;font-family:inherit;font-size:13.5px;color:var(--ink-2);padding:7px 10px;border-radius:9px;
     cursor:pointer;white-space:nowrap;text-align:left}
   .dd-menu button:hover,.dd-menu button:focus-visible{background:var(--wash);color:var(--teal);outline:0}
   .dd-menu button[aria-selected="true"]{color:var(--teal);font-weight:500}
@@ -1014,7 +1012,6 @@
     .card-meta{gap:4px}
     .card-meta .kname{font-size:13px}
     .card-meta .group{font-size:14px}
-    #archive .dd-btn{font-size:12.5px}
   }
   @media(max-width:375px){
     .card-body{padding-inline:10px}
@@ -1065,9 +1062,9 @@
     #archive .controls{padding-top:12px}
     .search input{font-size:16px;padding:12px 0}     /* under 16px, iOS zooms the page when the field is tapped */
     .search input::placeholder{font-size:14.5px}
-    .chip{min-height:40px}
-    .dd-btn{position:relative;padding-block:7.5px}
-    .chip::after,.dd-btn::after{content:"";position:absolute;inset:-4px 0}
+    .chip{min-height:32px}
+    .dd-btn{position:relative;min-height:34px;padding-inline:10px}
+    .chip::after,.dd-btn::after{content:"";position:absolute;inset:-6px 0}
     .dd-menu button{padding:12px}
     /* specimen panel */
     .shot{width:52px;height:40px}

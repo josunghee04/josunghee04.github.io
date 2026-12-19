@@ -191,7 +191,7 @@ export function createMap(records, current, choose){
   function start(){
     fallback.hidden = retry.hidden = true;
     canvas.hidden = controls.hidden = false;
-    credit.textContent = "원 안의 숫자는 채집 기록 수입니다.";
+    credit.textContent = "";
     resize();
     draw();
     tiles.addTo(map);
