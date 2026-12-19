@@ -359,13 +359,26 @@
   .wintro h4{margin:0 0 6px;font:500 19px/1.25 var(--serif);color:var(--ink)}
   .wintro p{margin:0;font-size:13.5px;line-height:1.7;color:var(--ink-2);text-align:justify;hyphens:auto}
   .wphotos{--pw:84px;display:grid;grid-template-columns:repeat(2,var(--pw));gap:8px;align-self:start;margin:3px 0 0 18px}
-  .wposter{grid-column:1 / -1}
+  .wposter{grid-column:1 / -1;position:relative}
   .wph{aspect-ratio:3/4;border:0;padding:0;border-radius:10px;overflow:hidden;background:var(--wash);cursor:zoom-in;
     box-shadow:0 0 0 1px var(--line-soft)}
   .wph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
   .wph:not(.wposter):hover img{transform:scale(1.05)}
   .wposter img{object-fit:contain}
-  .poster-expand{display:none}
+  .poster-expand{display:block;position:absolute;right:10px;bottom:10px;width:38px;height:38px;
+    padding:8px;border-radius:50%;border:1px solid #ffffff52;
+    background:radial-gradient(ellipse at 27% 0%,#fff9,transparent 41%),
+      radial-gradient(ellipse at 79% 106%,#a4e1ff80,transparent 45%),
+      linear-gradient(145deg,#effaff38,#cfeaff0a 58%),#071c304d;
+    -webkit-backdrop-filter:blur(5px) saturate(160%);backdrop-filter:blur(5px) saturate(160%);
+    box-shadow:inset 1px 1px 1px #fffc,inset -1px -1px 1px #d3f1ffad,
+      inset 0 0 5px #bfe5ff4d,0 3px 9px #00152552}
+  .poster-expand svg{display:block;width:100%;height:100%;fill:none;stroke:white;stroke-width:2;
+    stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px #00162899)}
+  @media(prefers-reduced-motion:no-preference){
+    .poster-expand{transition:transform .22s ease-out}
+    .wposter:active .poster-expand{transform:scale(.92)}
+  }
   .wposter:hover{box-shadow:0 0 0 2px var(--teal-2)}
   .wph:focus-visible{outline:2px solid var(--teal-2);outline-offset:2px}
   .work-empty{display:grid;justify-items:center;align-content:center;gap:18px;min-height:clamp(224px,42dvh,460px);text-align:center}
@@ -382,21 +395,6 @@
     .wintro p{text-align:left}
   }
   @media(max-width:900px), (hover:none) and (max-height:500px){
-    .wposter{position:relative}
-    .poster-expand{display:block;position:absolute;right:10px;bottom:10px;width:38px;height:38px;
-      padding:8px;border-radius:50%;border:1px solid #ffffff52;
-      background:radial-gradient(ellipse at 27% 0%,#fff9,transparent 41%),
-        radial-gradient(ellipse at 79% 106%,#a4e1ff80,transparent 45%),
-        linear-gradient(145deg,#effaff38,#cfeaff0a 58%),#071c304d;
-      -webkit-backdrop-filter:blur(5px) saturate(160%);backdrop-filter:blur(5px) saturate(160%);
-      box-shadow:inset 1px 1px 1px #fffc,inset -1px -1px 1px #d3f1ffad,
-        inset 0 0 5px #bfe5ff4d,0 3px 9px #00152552}
-    .poster-expand svg{display:block;width:100%;height:100%;fill:none;stroke:white;stroke-width:2;
-      stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px #00162899)}
-    @media(prefers-reduced-motion:no-preference){
-      .poster-expand{transition:transform .22s ease-out}
-      .wposter:active .poster-expand{transform:scale(.92)}
-    }
     #works .sec-head{align-items:center;flex-wrap:nowrap}
     #works .sec-ico{margin-bottom:0}
     .work-tabs{margin-left:auto}
@@ -863,26 +861,50 @@
     .wintro{margin-top:calc(7px + var(--u)*.016);padding-top:calc(7px + var(--u)*.016)}
     .wintro p{font-size:min(13.5px,calc(12.6px + var(--u)*.003));line-height:min(22px,calc(18px + var(--u)*.012))}
     .wphotos{--pw:calc(60px + var(--u)*.075)}
-    .controls{top:0;padding:calc(6px + var(--u)*.02) 0 calc(6px + var(--u)*.015)}
+  }
+  @media(min-width:901px){
+    #profile.on .profile{width:min(100%,960px);margin-inline:auto}
+  }
+  /* 작은 노트북 창에서도 푸터를 뺀 공간에 표본을 페이지 단위로 맞춘다. */
+  @media(min-width:761px) and (min-height:480px) and ((max-width:900px) or (max-height:559px)){
+    html:has(#archive.on){scrollbar-gutter:auto}
+    body:has(#archive.on){height:100dvh;min-height:0;--u:0px}
+    body:has(#archive.on) .footwave,body:has(#archive.on) .footwave svg{height:22px}
+    body:has(#archive.on) footer{padding-block:6px 14px}
+    #archive.on{flex:1 1 0;min-height:0;overflow-y:auto;padding-top:8px}
+    #archive .sec-head{margin-bottom:8px}
+    #archive h2{font-size:28px}
+    #archive .sec-ico{width:26px;height:26px;margin-bottom:3px}
+    #archive .sec-head p{margin-bottom:5px}
+    #archive .empty{padding-block:24px}
+  }
+  @media(min-width:761px) and (min-height:480px){
+    #archive .controls{top:0;padding:calc(6px + var(--u)*.02) 0 calc(6px + var(--u)*.015)}
     /* archive: search, group chips and sort share one row; count + pager move up beside the title;
        the grid then fills the rest of the screen — rows and photo height are set by the script (--thumb) */
+    #archive .sec-head{min-height:calc(41px + var(--u)*.05)}
     #archive.on{padding-bottom:calc(6px + var(--u)*.035)}
     #archive .controls{display:flex;align-items:center;gap:14px}
-    #archive .search{flex:1 1 0;min-width:200px}
+    #archive .search{flex:1 1 0;min-width:0}
     #archive .filters{flex:none;margin-top:0;gap:14px;flex-wrap:nowrap}
     #archive .sortwrap{margin-left:0}
     #resultline{display:none}
     .rl-head{display:block;margin:0 0 5px auto}
-    .grid{padding-bottom:0;row-gap:clamp(12px,calc(10vh - 54px),20px)}
+    .grid{grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:0;row-gap:clamp(12px,calc(10vh - 54px),20px)}
     .thumb{height:var(--thumb,calc(78px + var(--u)*.225))}
     .thumb img{padding:10px}
     .card-body{padding:calc(10px + var(--u)*.012) 15px calc(11px + var(--u)*.012)}
   }
-  @media (min-width:901px) and (max-width:1179px) and (min-height:560px){
-    .grid{grid-template-columns:repeat(4,1fr)}
+  @media(min-width:761px) and (max-width:900px) and (min-height:480px){
+    .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .chip{padding-inline:6px}
+  }
+  @media(min-width:761px) and (max-width:1179px) and (min-height:480px){
     .thumb{height:var(--thumb,calc(56px + var(--u)*.225))}
     .search kbd{display:none}          /* the search field is narrow here: leave the room to the placeholder */
     .sci{font-size:16px}
+  }
+  @media(min-width:901px) and (max-width:1179px) and (min-height:560px){
     .profile{grid-template-columns:.92fr 1.08fr;gap:32px;padding:calc(12px + var(--u)*.04) 28px}
   }
   @media(min-width:821px) and (max-width:1199px){
@@ -921,7 +943,6 @@
     section.page.on:not(#works) > *{max-width:var(--frame)}
     .bar,.hero-in{max-width:calc(var(--frame) + 56px)}
     footer{padding-inline:calc((100% - var(--frame)) / 2)}
-    .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   }
   @media(min-width:1400px) and (min-height:880px){
     section.page.on:not(#archive){padding-bottom:5px}
@@ -1668,6 +1689,7 @@ const grid = document.getElementById("grid");
 
 /* Show at most two rows per page in the one-screen layout.
    In the scrolling layout (phones, short windows) every specimen is listed. */
+const archiveFit = matchMedia("(min-width:761px) and (min-height:480px)");
 const fitMQ = matchMedia("(min-width:901px) and (min-height:560px)");
 const pagerEl = document.getElementById("pager"), pgNum = document.getElementById("pg-num"),
       pgPrev = document.getElementById("pg-prev"), pgNext = document.getElementById("pg-next");
@@ -1699,7 +1721,7 @@ const MIN_THUMB = 70;
 function pageSize(list){
   const sec = document.getElementById("archive");
   grid.style.removeProperty("--thumb");
-  if(!fitMQ.matches || !sec.classList.contains("on")) return Infinity;
+  if(!archiveFit.matches || !sec.classList.contains("on")) return Infinity;
   const cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length || 1;
   /* trial row: the cards with the longest names, i.e. the tallest text blocks */
   fill([...list].sort((a,b) => b.sci.length - a.sci.length).slice(0, cols));
@@ -1762,10 +1784,9 @@ function scheduleArchiveLayout(){
   resizeT = setTimeout(() => { if(document.getElementById("archive").classList.contains("on")) render(); }, 120);
 }
 addEventListener("resize", scheduleArchiveLayout);
-fitMQ.addEventListener("change", scheduleArchiveLayout);
-/* text heights change once the web fonts arrive, so measure the page again */
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => {
-  if(document.getElementById("archive").classList.contains("on")) render(); });
+archiveFit.addEventListener("change", scheduleArchiveLayout);
+// 홈에서 Archive로 이동한 뒤에야 학명 서체가 로드되기도 한다.
+document.fonts?.addEventListener("loadingdone", scheduleArchiveLayout);
 
 /* ---------- detail panel ---------- */
 const panel = document.getElementById("panel"), scrim = document.getElementById("scrim");
@@ -2313,6 +2334,8 @@ function show(route){
   if(!Object.hasOwn(TITLES, id)) id = "home";
   /* a page change never leaves a specimen panel or photo open on top of the new page */
   if(lb.classList.contains("open") || panel.classList.contains("open")){ closeLB(true); closePanel(true); layers = 0; }
+  // 홈의 물결은 음수 여백을 쓴다. 다음 화면의 높이를 재기 전에 먼저 해제한다.
+  document.body.classList.toggle("home", id === "home");
   document.querySelectorAll(".page").forEach(el => el.classList.toggle("on", el.id === id));
   links.forEach(l => {
     const current = l.getAttribute("href") === "#/" + id;
@@ -2327,7 +2350,6 @@ function show(route){
     selectGroup(g || active);
     render();
   }
-  document.body.classList.toggle("home", id === "home");
   syncSlides();
   if(id === "fieldwork" && SITES.length){
     loadBoundaries();
