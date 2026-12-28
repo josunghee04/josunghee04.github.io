@@ -450,15 +450,12 @@
   .fphotos{position:relative;cursor:zoom-in;display:flex;gap:3px;flex:0 1 auto;min-height:0;aspect-ratio:16/9;background:var(--wash)}
   .fph{position:relative;flex:1 1 0;min-width:0;overflow:hidden}
   .fph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .fphotos.with-specimen{display:grid;grid-template-columns:1.12fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr))}
-  .with-specimen .fph:first-child{grid-row:1 / -1}
-  /* 사진이 네 장 이상이면 첫 장을 크게, 나머지를 두 줄로 놓는다. */
+  /* 사진이 세 장 이상이면 첫 장을 크게, 나머지를 두 줄로 놓는다. 짝이 없는 마지막 장은 두 줄을 채운다. */
   .fphotos.gallery{display:grid;grid-template-columns:1.4fr;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:1fr}
-  .gallery .fph:first-child{grid-row:1 / -1}
+  .gallery .fph:first-child,.gallery .fph:nth-of-type(even):last-of-type{grid-row:1 / -1}
   .fph.specimen{background:white}
   .fph.specimen.dark{background:black}
   .fph.specimen img{object-fit:contain}
-  .with-specimen .specimen img{padding:4px 36px 4px 6px}
   .fph.lateral{flex-grow:2}
   .fexpand{cursor:pointer}
   .fexpand::after{content:"";position:absolute;inset:-5px}
@@ -572,7 +569,6 @@
     .fside{min-height:0}
   }
   @media(max-width:900px) and (max-height:600px), (hover:none) and (max-height:500px){
-    .fphotos.with-specimen{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr}
     .fphotos.gallery{grid-template-rows:1fr}
     #fieldwork.on{padding-bottom:8px}
     #fieldwork .sec-head{margin-bottom:8px}
@@ -1559,7 +1555,7 @@ function classification(d){
 // 원기록의 도·분·초를 그대로 표시하고 지도에만 십진수 좌표를 쓴다.
 function locality(name, place, side, latitude, longitude){
   const decimal = ([d,m,s]) => d + m / 60 + s / 3600;
-  const dms = ([d,m,s]) => `${d}°${String(m).padStart(2,"0")}′${String(s).padStart(2,"0")}″`;
+  const dms = ([d,m,s]) => `${d}°${String(m).padStart(2,"0")}′${String(s).replace(/^\d(?!\d)/,"0$&")}″`;
   return {name, place, side, lat:decimal(latitude), lon:decimal(longitude),
           north:dms(latitude) + "N", east:dms(longitude) + "E"};
 }
@@ -2135,17 +2131,23 @@ else addEventListener("resize", setHH);
    photos의 f는 파일명, w와 h는 사진 비율이다. fieldwork/에 NAME-s.webp를 넣는다.
    채집한 종이 없으면 note에 조사 결과를 적는다. 카드의 Species 자리에 Note로 나온다.
    크게 볼 때 쓰는 NAME.webp도 함께 넣는다. 확대 버튼은 카드마다 하나이고, 열면 모든 사진을 옆으로 넘겨 본다.
-   아카이브 표본은 collection에 조사 정보와 사진 순서대로 views를 적는다. */
-function specimenVisit(no){
+   아카이브 표본은 collection에 조사 정보와 사진 순서대로 views를 적는다.
+   같은 날 찍은 현장 사진은 specimenVisit의 두 번째 값으로 넣으면 표본 사진 앞에 나온다. */
+function specimenVisit(no, field = []){
   const d = DATA.find(item => item.no === no);
   const photos = d.imgs.map((src, i) => {
     const view = d.collection.views[i];
     return {src, preview:i === 0 && d.thumb ? d.thumb : src, view, dark:d.dark, alt:`${d.ko} ${view}`};
   });
-  return {...d.collection, species:d.sci, ko:d.ko, photos};
+  return {...d.collection, species:d.sci, ko:d.ko, photos:[...field, ...photos]};
 }
 const SITES = [
-  specimenVisit("JSH11"), specimenVisit("JSH14"), specimenVisit("JSH9"),
+  specimenVisit("JSH11", [
+    {f:"chudong-1", w:3, h:4, alt:"콘크리트 바닥 위에서 두 집게를 앞으로 뻗은 미국가재"},
+    {f:"chudong-2", w:3, h:4, alt:"양쪽 집게를 벌리고 정면을 향한 미국가재"},
+    {f:"chudong-3", w:3, h:4, alt:"한쪽 집게를 높이 치켜든 미국가재"},
+    {f:"chudong-4", w:4, h:3, alt:"두 집게를 넓게 벌려 위협하는 미국가재"} ]),
+  specimenVisit("JSH14"), specimenVisit("JSH9"),
   { slug:"chuja-reservoir-1", name:"제1수원지", place:"제주 제주시 추자면 대서리",
     date:"2026-12-28", lat:33.9603, lon:126.2912, side:"w", note:"새우 없음",
     photos:[ {f:"chuja-reservoir-1", w:4, h:3, alt:"산으로 둘러싸인 제1수원지의 물가를 살피는 모습"} ] },
@@ -2167,10 +2169,29 @@ const SITES = [
     date:"2026-11-15", lat:37.2678, lon:126.4811, side:"w",
     photos:[ {f:"naedong-1", w:4, h:3, alt:"좌대 위에서 통발에 든 채집물을 바구니에 옮겨 담는 모습"},
              {f:"naedong-2", w:3, h:4, alt:"저수지 옆에서 투명한 표본 통을 들어 보이는 모습"} ] },
-  { slug:"jungnimsa", name:"죽림사", place:"전남 나주시 남평읍 풍림리",
-    date:"2026-08-15", lat:35.0403, lon:126.8838, side:"e",
+  { ...locality("맏내제 옆", "전북 전주시 완산구 평화동", "e", [35,47,1.3], [127,8,32.3]),
+    slug:"matnaeje", date:"2026-10-17", species:"Cambaroides similis",
+    photos:[ {f:"matnaeje-1", w:4, h:3, alt:"얕은 물속 자갈 위에 있는 가재의 등면"},
+             {f:"matnaeje-2", w:4, h:3, alt:"물속 바닥을 기어가는 붉은빛 가재의 옆모습"},
+             {f:"matnaeje-3", w:4, h:3, alt:"나뭇가지 사이로 두 집게를 내민 가재의 정면"} ] },
+  { ...locality("중계리 산 11-1", "전북 부안군 변산면", "w", [35,38,27], [126,34,50]),
+    slug:"junggye", date:"2026-09-14", species:"Macrobrachium koreana", ko:"두드럭징거미새우",
+    photos:[ {f:"junggye-1", w:4, h:3, alt:"계곡 앞에서 손끝에 올린 두드럭징거미새우"},
+             {f:"junggye-2", w:4, h:3, alt:"장갑 낀 손 위에 놓인 두드럭징거미새우의 옆모습"},
+             {f:"junggye-3", w:4, h:3, alt:"채집통 위에서 손에 올린 두드럭징거미새우"},
+             {f:"junggye-4", w:4, h:3, alt:"물속 바위틈에 숨은 두드럭징거미새우"},
+             {f:"junggye-5", w:4, h:3, alt:"나무 그늘 아래 자갈 사이로 흐르는 얕은 계곡"} ] },
+  { ...locality("척산천", "경북 울진군 기성면 척산리", "w", [36,47,34.67], [129,27,18.62]),
+    slug:"cheoksan", date:"2026-08-28", species:"Macrobrachium japonicum", ko:"왕징거미새우",
+    photos:[ {f:"cheoksan-1", w:3, h:4, alt:"밤에 물가에서 새우가 든 뜰채를 비춘 모습"},
+             {f:"cheoksan-2", w:3, h:4, alt:"작은 새우들과 함께 채집통에 담긴 왕징거미새우"} ] },
+  { ...locality("죽림사", "전남 나주시 남평읍 풍림리", "e", [35,2,23.9], [126,53,4.14]),
+    slug:"jungnimsa", date:"2026-08-15",
     species:"Geothelphusa dehaani",
     photos:[ {f:"jungnimsa-1", w:4, h:3, alt:"절 아래 작은 계곡의 돌 틈을 살피는 모습"},
+             {f:"jungnimsa-2", w:3, h:4, alt:"손바닥에 올린 작은 게"},
+             {f:"jungnimsa-3", w:3, h:4, alt:"이끼 낀 돌과 낙엽 사이로 물이 고인 계곡"},
+             {f:"jungnimsa-4", w:3, h:4, alt:"숲 사이로 이어지는 돌 많은 계곡"},
              {f:"jungnimsa-dorsal", view:"등면", dark:true, alt:"죽림사에서 채집한 게의 등면"},
              {f:"jungnimsa-front", view:"정면", alt:"죽림사에서 채집한 게의 정면"} ] }
 ].sort((a,b) => String(b.date).localeCompare(String(a.date)));
@@ -2210,10 +2231,9 @@ function pickSite(i, animate){
   const arrow = d => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
   const ko = s.ko || (s.species && DATA.find(d => d.sci === s.species && d.ko)?.ko);
   const species = s.species ? `<i>${scientificName(s.species)}</i>` : "—";
-  const mixed = ph.some(p => p.view) && ph.some(p => !p.view);
   const position = s.north ? `${s.north}, ${s.east}` : `${s.lat.toFixed(2)}°N, ${s.lon.toFixed(2)}°E`;
   fsite.innerHTML =
-    `<div class="fphotos${mixed ? " with-specimen" : ph.length > 3 ? " gallery" : ""}">${ph.map(fieldPhoto).join("")}${ph.length ? fieldExpand : ""}</div>`
+    `<div class="fphotos${ph.length > 2 ? " gallery" : ""}">${ph.map(fieldPhoto).join("")}${ph.length ? fieldExpand : ""}</div>`
     + `<div class="fbody">
         <div class="fhead"><span class="fk"><span>Log </span>${two(siteIx + 1)}${n > 1 ? ` <i>/ ${two(n)}</i>` : ""}</span>${n > 1 ?
           `<span class="fnav"><button type="button" data-d="-1" aria-label="이전 채집 기록">${arrow("M9.5 3.5L5 8l4.5 4.5")}</button>`
