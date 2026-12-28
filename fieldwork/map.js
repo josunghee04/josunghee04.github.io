@@ -127,7 +127,8 @@ export function createMap(records, current, choose){
 
   function reset(){
     const zoom = Math.min(7, map.getBoundsZoom(bounds,false,[80,Math.min(120,box.clientHeight*.45)]));
-    map.setView([36.1,127.7],zoom,{animate:false});
+    // 경도는 국토 중앙에 두고, 위도는 가장 북쪽과 남쪽 기록의 가운데에 맞춘다.
+    map.setView([bounds.getCenter().lat,127.7],zoom,{animate:false});
     overview = true;
   }
 
