@@ -66,7 +66,7 @@ export function createMap(records, current, choose){
       const site = records[selected ? current() : ids[0]];
       const {x,y} = fallback.hidden ? map.latLngToContainerPoint(area.getCenter()) : group.xy;
       const label = el.querySelector("span");
-      label.textContent = site.label || site.name;
+      label.textContent = site.name;
       const room = label.offsetWidth + 24;
       el.dataset.side = x < room ? "e" : x > box.clientWidth - room ? "w" : site.side;
       const besideControls = !controls.hidden && el.dataset.side === "e" && x + room > controls.offsetLeft;

@@ -213,26 +213,26 @@
   body:has(#profile.on){background-image:none}
   #profile.on{display:flex;flex-direction:column;--ink:#0c2331;--ink-2:#1e303c}
   #profile::before{content:none}
-  #profile .profile{--space:clamp(16px,3dvh,34px);--divider:1px solid #cddde7;position:relative;
-    width:100%;margin:0 auto;font-size:clamp(15px,1.8dvh,17px);color:var(--ink-2);line-height:1.5}
+  #profile .profile{--space:clamp(14px,2.5dvh,28px);--divider:1px solid #cddde7;position:relative;
+    width:100%;margin:0 auto;font-size:clamp(13.5px,1.6dvh,15px);color:var(--ink-2);line-height:1.5}
   .profile-bio{display:grid;grid-template-columns:53% 1fr;align-items:center;padding:8px 0 var(--space)}
-  .who{display:flex;align-items:center;gap:clamp(18px,2vw,30px)}
-  .who-pic{flex:none;width:clamp(84px,12dvh,124px);height:auto;aspect-ratio:7/9;border-radius:12px;
+  .who{display:flex;align-items:center;gap:clamp(16px,1.7vw,25px)}
+  .who-pic{flex:none;width:clamp(72px,10dvh,102px);height:auto;aspect-ratio:7/9;border-radius:12px;
     object-fit:cover;background:var(--wash);box-shadow:0 0 0 1px var(--line)}
-  .who-name{font:600 clamp(24px,3.2dvh,32px)/1.25 var(--serif);margin:0;color:var(--ink)}
+  .who-name{font:600 clamp(20px,2.65dvh,26px)/1.25 var(--serif);margin:0;color:var(--ink)}
   .who-en{margin-top:3px;font-weight:500}
-  .affiliation{margin:10px 0 0;font-size:.94em;color:#405b6d;word-break:keep-all}
+  .affiliation{margin:7px 0 0;font-size:.94em;color:#405b6d;word-break:keep-all}
   .dl,.record dl{display:grid;align-items:baseline;margin:0}
-  .dl{grid-template-columns:max-content 1fr;gap:clamp(10px,1.6dvh,18px) 16px;padding-left:clamp(24px,3.6vw,60px);
-    border-left:var(--divider);font-size:calc(1em + 2px)}
-  .dl dt{color:#425968;font-size:13px;letter-spacing:.08em;font-weight:600}
+  .dl{grid-template-columns:max-content 1fr;gap:clamp(8px,1.25dvh,14px) 16px;padding-left:clamp(24px,3.6vw,60px);
+    border-left:var(--divider)}
+  .dl dt{color:#425968;font-size:11.5px;letter-spacing:.08em;font-weight:600}
   .profile dd{margin:0;overflow-wrap:anywhere}
   .dl a{color:#0a5f96;border-bottom:1px solid #8fb7cd}
   .dl a:hover{border-color:currentColor}
   .record{display:grid;grid-template-columns:32% 1fr;align-items:baseline;border-top:var(--divider);
     padding:var(--space) 0}
   .record:last-child{padding-bottom:0}
-  .record h3{font:600 clamp(20px,2.55dvh,25px)/1.2 var(--serif);color:var(--ink);margin:0}
+  .record h3{font:600 clamp(17px,2.1dvh,21px)/1.2 var(--serif);color:var(--ink);margin:0}
   .record dl{grid-template-columns:24% 1fr;gap:8px 16px}
   .record dt{font-size:.94em;font-variant-numeric:tabular-nums;color:#405b6d;font-weight:500}
   .record dd + dd{grid-column:2}
@@ -248,11 +248,11 @@
     #profile .profile-mark{width:36px;inset:50% 3% auto auto;transform:translateY(-50%)}
   }
   @media(max-width:900px){
-    #profile .profile{--space:20px;font-size:14px}
-    .who-pic{width:78px}
-    .dl{gap:12px 10px;padding-left:18px}
-    .dl dt{font-size:12px;letter-spacing:.05em}
-    .record h3{font-size:20px}
+    #profile .profile{--space:17px;font-size:13px}
+    .who-pic{width:66px}
+    .dl{gap:10px 10px;padding-left:18px}
+    .dl dt{font-size:11px;letter-spacing:.05em}
+    .record h3{font-size:17.5px}
     .record dl{grid-template-columns:90px 1fr}
   }
   @media(max-width:760px), (max-width:900px) and (orientation:portrait){
@@ -260,7 +260,7 @@
     .profile-bio{padding-top:0;gap:var(--space)}
     .dl{border:0;padding-left:0}
     .dl,.record dl{grid-template-columns:86px minmax(0,1fr);column-gap:10px}
-    .who-name{font-size:24px}
+    .who-name{font-size:21px}
     .affiliation{margin-top:6px}
   }
   @media(max-width:640px){
@@ -269,10 +269,10 @@
     .record{gap:7px}
   }
   @media(max-width:370px){
-    #profile .profile{font-size:13px;--space:15px}
+    #profile .profile{font-size:12.5px;--space:14px}
     .dl,.record dl{grid-template-columns:76px minmax(0,1fr);column-gap:8px}
-    .dl dt{font-size:11.5px;letter-spacing:.03em}
-    .who-pic{width:68px}
+    .dl dt{font-size:10.5px;letter-spacing:.03em}
+    .who-pic{width:60px}
   }
 
   /* Research — 구분선 사이의 한 행 전체가 해당 하목의 표본 목록으로 연결된다. */
@@ -453,10 +453,6 @@
   /* 사진이 세 장 이상이면 첫 장을 크게, 나머지를 두 줄로 놓는다. 짝이 없는 마지막 장은 두 줄을 채운다. */
   .fphotos.gallery{display:grid;grid-template-columns:1.4fr;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:1fr}
   .gallery .fph:first-child,.gallery .fph:nth-of-type(even):last-of-type{grid-row:1 / -1}
-  .fph.specimen{background:white}
-  .fph.specimen.dark{background:black}
-  .fph.specimen img{object-fit:contain}
-  .fph.lateral{flex-grow:2}
   .fexpand{cursor:pointer}
   .fexpand::after{content:"";position:absolute;inset:-5px}
   .fphotos:hover .fexpand{background:rgba(17,38,52,.8)}
@@ -477,13 +473,12 @@
   .fmeta{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:7px 18px;margin:14px 0 0;padding-top:13px;
     border-top:1px solid var(--line-soft);font-size:12.5px;line-height:1.5}
   .fmeta dt{color:var(--muted);font-size:9.5px;letter-spacing:.18em;font-weight:600;text-transform:uppercase}
+  .fmeta dt.ko{letter-spacing:.8em}
   .fmeta dd{margin:0;min-width:0;color:var(--ink-2);font-variant-numeric:tabular-nums;word-break:keep-all}
-  .fmeta .fspecies{white-space:normal;overflow:visible;min-height:1.6em;display:flex;flex-wrap:wrap;align-items:center}
-  .fspecies i{font:italic 400 1.17em/1.3 "Lora",var(--serif);color:var(--ink)}
-  .fspecies strong{margin-right:7px;font-weight:600}
-  .fsite.sw .fphotos,.fsite.sw .fbody{animation:fsw .38s cubic-bezier(.2,.7,.3,1)}
-  @keyframes fsw{from{opacity:0;transform:translateY(6px)}}
-  @media(prefers-reduced-motion:reduce){.fsite.sw .fphotos,.fsite.sw .fbody{animation:none}}
+  /* 모든 값을 한 줄로 두어 기록마다 카드 크기가 같다. 긴 학명은 --fit만큼 줄인다. */
+  .fmeta dd{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fmeta .fspecies{height:1.6em}
+  .fspecies i{font:italic 400 calc(1.17em*var(--fit,1))/1.3 "Lora",var(--serif);color:var(--ink)}
 
   .mapfig{margin:0;min-width:0;display:grid;grid-column:2;grid-row:1 / 3;grid-template-rows:subgrid}
   .mapbox{position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#DDE9F1}
@@ -550,8 +545,7 @@
       .fbody h3{font-size:18px}
       .fk span{display:none}
       .pin span{padding-inline:5px}
-      .fmeta{column-gap:10px}
-      .fmeta .fspecies{min-height:3.1em;align-content:center}
+      .fmeta{column-gap:10px;font-size:clamp(11px,4cqw,12.5px)}
     }
     @container (max-width:280px){
       .fk{display:none}
@@ -1278,7 +1272,7 @@
   <span class="footbub" aria-hidden="true"></span>
   <div>© 2026 조성희 · 전북대학교 Evosys Lab</div>
   <div class="foot-links">
-    <span><span class="update-label">Last updated </span><time datetime="2026-12-28" title="Last updated">2026. 12. 28</time></span>
+    <span><span class="update-label">Last updated </span><time datetime="2027-01-02" title="Last updated">2027. 01. 02</time></span>
     <a class="ico" href="mailto:sunghea0618@naver.com" aria-label="이메일"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="M4.2 7.6l7.8 5.9 7.8-5.9"/></svg></a>
     <a class="ico" href="https://instagram.com/skittles_shrimp" target="_blank" rel="noopener" aria-label="인스타그램" title="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.6"/><circle cx="12" cy="12" r="3.7"/><circle cx="16.6" cy="7.4" r=".95" fill="currentColor" stroke="none"/></svg></a>
     <a class="ico" href="https://aquadex-three.vercel.app/?tank=freshwater#view=5b5a5a5935b192835495d29a45f1cb06" target="_blank" rel="noopener" aria-label="Aquadex" title="Aquadex 3D"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/></svg></a>
@@ -1535,11 +1529,12 @@ const FAMILY_BY_GENUS = {
   Paratya:"Atyidae", Neocaridina:"Atyidae",
   Cambaroides:"Cambaroididae", Procambarus:"Cambaridae"
 };
+// 국명은 MBRIS를 따른다. MBRIS에 국명이 없는 분류군은 학명만 표시한다 (2027-01-02 확인).
 const TAXON_KO = {
   Arthropoda:"절지동물문", Malacostraca:"연갑강", Decapoda:"십각목", Pleocyemata:"범배아목",
   Brachyura:"게하목", Caridea:"생이하목", Astacidea:"가재하목",
   Varunidae:"참게과", Palaemonidae:"징거미새우과", Atyidae:"새뱅이과",
-  Eriocheir:"참게속", Macrobrachium:"징거미새우속", Palaemon:"줄새우속", Paratya:"생이속", Neocaridina:"새뱅이속"
+  Eriocheir:"참게속", Macrobrachium:"징거미새우속", Palaemon:"줄새우속"
 };
 function classification(d){
   // 상세에서는 전체 계통을 표시하고 속명과 종의 학명만 기울인다.
@@ -1582,19 +1577,19 @@ const DATA = [
    sci:"Eriocheir japonica", ko:"동남참게"},
   {no:"JSH9", group:"Astacidea", dark:true, imgs:["AQ9_1.svg", "JSH9_2.webp"],
    sci:"Cambaroides similis", ko:"가재", auth:"(Koelbel, 1892)",
-   collection:{...PYEONGHWA, label:"평화동2가", date:"2026-09-26", slug:"pyeonghwa", views:["등면","측면"]},
+   collection:{...PYEONGHWA, date:"2026-09-26"},
    memo:"맑은 계곡과 냇물에 사는 민물 가재다. 등면 사진에서는 넓은 집게를, 측면 사진에서는 머리가슴을 덮은 갑각과 배마디를 볼 수 있다."},
   {no:"JSH10", group:"Caridea", dark:true, imgs:["AQ10_1.webp"],
    sci:"Macrobrachium koreana", ko:"두드럭징거미새우"},
   {no:"JSH11", ...CLARKII, ko:"미국가재", imgs:["JSH11_1.webp"], thumb:"AQ11_1.webp",
-   collection:{...CHUDONG, date:"2026-09-27", slug:"chudong", views:["등면"]},
+   collection:{...CHUDONG, date:"2026-09-27"},
    memo:"몸은 짙은 붉은색을 띠며, 길게 발달한 집게의 안쪽 가장자리와 손바닥 부분에 붉은 돌기가 줄지어 있다."},
   {no:"JSH12", group:"Caridea", dark:true, imgs:["AQ12_1.svg"],
    sci:"Palaemon paucidens", ko:"줄새우"},
   {no:"JSH13", group:"Caridea", dark:true, imgs:["JSH13_1.webp"],
    sci:"Neocaridina denticulata denticulata", ko:"새뱅이"},
   {no:"JSH14", ...CLARKII, ko:"미국가재 (유체)", imgs:["JSH14_1.webp"],
-   collection:{...CHUDONG, date:"2026-09-26", slug:"chudong-juvenile", views:["등면"]},
+   collection:{...CHUDONG, date:"2026-09-26"},
    memo:"이 유체는 몸이 옅은 주황색이고 집게가 가늘다. 같은 저수지에서 이튿날 채집한 미국가재(JSH11)와 집게의 형태와 색을 비교할 수 있다."}
 ].map(d => ({
   ko:"", sci:"", auth:"",
@@ -2129,51 +2124,46 @@ else addEventListener("resize", setHH);
 /* Fieldwork 기록 추가 방법
    slug는 #/fieldwork/ 뒤에 붙는 고유 주소다. lat, lon은 조사 지점, side는 지명 위치(e, w, n)다.
    photos의 f는 파일명, w와 h는 사진 비율이다. fieldwork/에 NAME-s.webp를 넣는다.
-   채집한 종이 없으면 note에 조사 결과를 적는다. 카드의 Species 자리에 Note로 나온다.
-   크게 볼 때 쓰는 NAME.webp도 함께 넣는다. 확대 버튼은 카드마다 하나이고, 열면 모든 사진을 옆으로 넘겨 본다.
-   아카이브 표본은 collection에 조사 정보와 사진 순서대로 views를 적는다.
-   같은 날 찍은 현장 사진은 specimenVisit의 두 번째 값으로 넣으면 표본 사진 앞에 나온다. */
-function specimenVisit(no, field = []){
-  const d = DATA.find(item => item.no === no);
-  const photos = d.imgs.map((src, i) => {
-    const view = d.collection.views[i];
-    return {src, preview:i === 0 && d.thumb ? d.thumb : src, view, dark:d.dark, alt:`${d.ko} ${view}`};
-  });
-  return {...d.collection, species:d.sci, ko:d.ko, photos:[...field, ...photos]};
-}
+   note에는 채집 방법이나 조사 결과를 적는다. species와 note가 없으면 카드에 —로 나온다.
+   크게 볼 때 쓰는 NAME.webp도 함께 넣는다. 확대 버튼은 카드마다 하나이고, 열면 모든 사진을 옆으로 넘겨 본다. */
 const SITES = [
-  specimenVisit("JSH11", [
-    {f:"chudong-1", w:3, h:4, alt:"콘크리트 바닥 위에서 두 집게를 앞으로 뻗은 미국가재"},
-    {f:"chudong-2", w:3, h:4, alt:"양쪽 집게를 벌리고 정면을 향한 미국가재"},
-    {f:"chudong-3", w:3, h:4, alt:"한쪽 집게를 높이 치켜든 미국가재"},
-    {f:"chudong-4", w:4, h:3, alt:"두 집게를 넓게 벌려 위협하는 미국가재"} ]),
-  specimenVisit("JSH14"), specimenVisit("JSH9"),
+  { slug:"chuja-park", name:"추자도공원", place:"제주 제주시 추자면 대서리",
+    date:"2026-12-29", lat:33.9629, lon:126.2996, side:"e", species:"Scyra ferox", ko:"뿔물맞이게",
+    photos:[ {f:"chuja-park-1", w:4, h:3, alt:"물이 빠진 갯바위 사이에 남은 조수 웅덩이"},
+             {f:"chuja-park-2", w:4, h:3, alt:"붉은 산호말 사이에 몸을 숨긴 뿔물맞이게"},
+             {f:"chuja-park-3", w:3, h:4, alt:"장갑 낀 손바닥에 올린 자줏빛 뿔물맞이게"},
+             {f:"chuja-park-4", w:3, h:4, alt:"장갑 낀 손가락 위에 놓인 갈색 뿔물맞이게"} ] },
+  { slug:"sinyang", name:"신양항", place:"제주 제주시 추자면 신양리",
+    date:"2026-12-29", lat:33.9449, lon:126.3285, side:"e", species:"Heptacarpus geniculatus", ko:"혹등좁은뿔꼬마새우", note:"통발",
+    photos:[ {f:"sinyang-1", w:8, h:7, alt:"손바닥에 올린 초록빛 혹등좁은뿔꼬마새우의 옆모습"},
+             {f:"sinyang-2", w:4, h:3, alt:"미끼와 함께 통에 담긴 혹등좁은뿔꼬마새우 여러 마리"} ] },
   { slug:"chuja-reservoir-1", name:"제1수원지", place:"제주 제주시 추자면 대서리",
     date:"2026-12-28", lat:33.9603, lon:126.2912, side:"w", note:"새우 없음",
     photos:[ {f:"chuja-reservoir-1", w:4, h:3, alt:"산으로 둘러싸인 제1수원지의 물가를 살피는 모습"} ] },
   { slug:"chuja-reservoir-2", name:"제2수원지", place:"제주 제주시 추자면 영흥리 167",
     date:"2026-12-28", lat:33.9570, lon:126.2961, side:"e", note:"새우 없음",
-    photos:[ {f:"chuja-reservoir-2-1", w:3, h:4, alt:"뜰채와 통을 들고 풀밭 비탈을 오르는 모습"},
-             {f:"chuja-reservoir-2-2", w:3, h:4, alt:"추자도 상수원보호구역 안내판이 서 있는 풀밭 비탈"},
-             {f:"chuja-reservoir-2-3", w:4, h:3, alt:"소나무 숲 아래로 보이는 저수지"},
+    photos:[ {f:"chuja-reservoir-2-3", w:4, h:3, alt:"소나무 숲 아래로 보이는 저수지"},
              {f:"chuja-reservoir-2-4", w:4, h:3, alt:"돌을 쌓은 제방과 저수지 수면"},
              {f:"chuja-reservoir-2-5", w:4, h:3, alt:"나뭇가지가 잠긴 얕은 물가와 바위"} ] },
   { slug:"chuja-reservoir-3", name:"제3수원지", place:"제주 제주시 추자면 묵리",
     date:"2026-12-28", lat:33.9500, lon:126.3123, side:"e", note:"못 들어감",
-    photos:[ {f:"chuja-reservoir-3-1", w:4, h:3, alt:"철망 문에 걸린 추자정수장 주의 안내판"},
-             {f:"chuja-reservoir-3-2", w:4, h:3, alt:"풀이 자란 콘크리트 수로에 흐르는 얕은 물"} ] },
+    photos:[ {f:"chuja-reservoir-3-2", w:4, h:3, alt:"풀이 자란 콘크리트 수로에 흐르는 얕은 물"} ] },
   { slug:"chuja-reservoir-4", name:"제4수원지", place:"제주 제주시 추자면 영흥리",
     date:"2026-12-28", lat:33.9547, lon:126.3004, side:"e", note:"채집 불가",
     photos:[ {f:"chuja-reservoir-4", w:4, h:3, alt:"검은 차수막을 두른 제4수원지와 뒤편의 소나무 숲"} ] },
   { slug:"naedong", name:"내동저수지", place:"인천 옹진군 영흥면 내리",
     date:"2026-11-15", lat:37.2678, lon:126.4811, side:"w",
-    photos:[ {f:"naedong-1", w:4, h:3, alt:"좌대 위에서 통발에 든 채집물을 바구니에 옮겨 담는 모습"},
-             {f:"naedong-2", w:3, h:4, alt:"저수지 옆에서 투명한 표본 통을 들어 보이는 모습"} ] },
+    photos:[ {f:"naedong-1", w:4, h:3, alt:"좌대 위에서 통발에 든 채집물을 바구니에 옮겨 담는 모습"} ] },
   { ...locality("맏내제 옆", "전북 전주시 완산구 평화동", "e", [35,47,1.3], [127,8,32.3]),
     slug:"matnaeje", date:"2026-10-17", species:"Cambaroides similis",
     photos:[ {f:"matnaeje-1", w:4, h:3, alt:"얕은 물속 자갈 위에 있는 가재의 등면"},
              {f:"matnaeje-2", w:4, h:3, alt:"물속 바닥을 기어가는 붉은빛 가재의 옆모습"},
              {f:"matnaeje-3", w:4, h:3, alt:"나뭇가지 사이로 두 집게를 내민 가재의 정면"} ] },
+  { ...CHUDONG, slug:"chudong", date:"2026-09-27", species:"Procambarus clarkii", ko:"미국가재", note:"통발",
+    photos:[ {f:"chudong-1", w:3, h:4, alt:"콘크리트 바닥 위에서 두 집게를 앞으로 뻗은 미국가재"},
+             {f:"chudong-2", w:3, h:4, alt:"양쪽 집게를 벌리고 정면을 향한 미국가재"},
+             {f:"chudong-3", w:3, h:4, alt:"한쪽 집게를 높이 치켜든 미국가재"},
+             {f:"chudong-4", w:4, h:3, alt:"두 집게를 넓게 벌려 위협하는 미국가재"} ] },
   { ...locality("중계리 산 11-1", "전북 부안군 변산면", "w", [35,38,27], [126,34,50]),
     slug:"junggye", date:"2026-09-14", species:"Macrobrachium koreana", ko:"두드럭징거미새우",
     photos:[ {f:"junggye-1", w:4, h:3, alt:"계곡 앞에서 손끝에 올린 두드럭징거미새우"},
@@ -2191,9 +2181,22 @@ const SITES = [
     photos:[ {f:"jungnimsa-1", w:4, h:3, alt:"절 아래 작은 계곡의 돌 틈을 살피는 모습"},
              {f:"jungnimsa-2", w:3, h:4, alt:"손바닥에 올린 작은 게"},
              {f:"jungnimsa-3", w:3, h:4, alt:"이끼 낀 돌과 낙엽 사이로 물이 고인 계곡"},
-             {f:"jungnimsa-4", w:3, h:4, alt:"숲 사이로 이어지는 돌 많은 계곡"},
-             {f:"jungnimsa-dorsal", view:"등면", dark:true, alt:"죽림사에서 채집한 게의 등면"},
-             {f:"jungnimsa-front", view:"정면", alt:"죽림사에서 채집한 게의 정면"} ] }
+             {f:"jungnimsa-4", w:3, h:4, alt:"숲 사이로 이어지는 돌 많은 계곡"} ] },
+  { slug:"hapung", name:"하풍리 528", place:"경북 예천군 풍양면",
+    date:"2026-08-01", lat:36.5460, lon:128.2649, side:"w", species:"Neocaridina denticulata denticulata", ko:"새뱅이",
+    photos:[ {f:"hapung-1", w:4, h:3, alt:"뜰채와 양동이를 들고 모래톱 물가를 살피는 두 사람을 위에서 본 모습"},
+             {f:"hapung-2", w:4, h:5, alt:"노을이 비친 강물 앞에서 손끝으로 잡은 새뱅이"} ] },
+  { ...locality("신도포구", "제주 서귀포시 대정읍 신도리", "e", [33,16,35], [126,10,15]),
+    slug:"sindo", date:"2026-06-26", species:"Palaemon serrifer", ko:"줄새우아재비",
+    photos:[ {f:"sindo-1", w:4, h:3, alt:"검은 현무암 둑 안쪽으로 맑고 얕은 바닷물이 고인 신도포구 해안"},
+             {f:"sindo-2", w:4, h:3, alt:"초록빛 해조류가 비치는 얕은 바닷물"},
+             {f:"sindo-3", w:3, h:4, alt:"장갑 낀 손에 든 투명한 통 속의 줄새우아재비 여러 마리"} ] },
+  { ...locality("죽림리", "전북 완주군 상관면", "e", [35,44,28], [127,13,25]),
+    slug:"jungnim", date:"2026-05-10", species:"Macrobrachium koreana", ko:"두드럭징거미새우",
+    photos:[ {f:"jungnim-1", w:1, h:1, alt:"자갈밭 앞에서 손으로 잡아 옆모습을 보인 두드럭징거미새우"},
+             {f:"jungnim-2", w:3, h:4, alt:"손가락 위에서 긴 집게다리를 뻗은 두드럭징거미새우의 등면"},
+             {f:"jungnim-3", w:3, h:4, alt:"채집통 위에서 손에 올린 주황빛 두드럭징거미새우"},
+             {f:"jungnim-4", w:3, h:4, alt:"투명한 채집통 안에 모인 크고 작은 새우들"} ] }
 ].sort((a,b) => String(b.date).localeCompare(String(a.date)));
 const two = n => String(n).padStart(2, "0");
 
@@ -2220,46 +2223,79 @@ async function showMap(){
 const fieldExpand = imageExpand.replace('<span class="image-expand" aria-hidden="true">',
   '<button type="button" class="image-expand fexpand" aria-label="사진 크게 보기">').replace("</span>","</button>");
 function fieldPhoto(p, j){
-  const size = p.w && p.h ? ` style="flex-grow:${(p.w / p.h).toFixed(3)}"` : "";
-  const classes = "fph" + (p.view ? " specimen" : "") + (p.dark ? " dark" : "") + (p.view === "측면" ? " lateral" : "");
-  return `<div class="${classes}" data-j="${j}"${size}><img src="${p.preview || `fieldwork/${p.f}-s.webp`}" alt="${escH(p.alt || "")}" decoding="async" draggable="false"></div>`;
+  return `<div class="fph" data-j="${j}" style="flex-grow:${(p.w / p.h).toFixed(3)}"><img src="fieldwork/${p.f}-s.webp" alt="${escH(p.alt)}" decoding="sync" draggable="false"></div>`;
 }
-function pickSite(i, animate){
-  siteIx = (i + SITES.length) % SITES.length;
-  const s = SITES[siteIx], n = SITES.length, ph = s.photos || [];
-  if(animate && s.slug) history.replaceState(history.state, "", "#/fieldwork/" + s.slug);
-  const arrow = d => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
+// 기록마다 사진 묶음을 한 번만 만들어 두고 다시 쓴다. ready는 모든 사진을 그릴 준비가 되면 끝난다.
+const fieldPhotos = new Map();
+function photosOf(i){
+  const s = SITES[(i + SITES.length) % SITES.length];
+  if(!fieldPhotos.has(s)){
+    const el = document.createElement("div");
+    el.className = "fphotos" + (s.photos.length > 2 ? " gallery" : "");
+    el.innerHTML = s.photos.map(fieldPhoto).join("") + fieldExpand;
+    const entry = {el, done:false};
+    entry.ready = Promise.allSettled([...el.querySelectorAll("img")].map(img => img.decode())).then(() => { entry.done = true; });
+    fieldPhotos.set(s, entry);
+  }
+  return fieldPhotos.get(s);
+}
+// 버튼과 카드 틀은 그대로 두고 내용만 바꾼다.
+const arrow = d => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
+fsite.innerHTML = `<div class="fphotos"></div>
+  <div class="fbody">
+    <div class="fhead"><span class="fk"></span><span class="fnav"><button type="button" data-d="-1" aria-label="이전 채집 기록">${arrow("M9.5 3.5L5 8l4.5 4.5")}</button><button type="button" data-d="1" aria-label="다음 채집 기록">${arrow("M6.5 3.5L11 8l-4.5 4.5")}</button></span></div>
+    <h3></h3>
+    <dl class="fmeta"></dl>
+  </div>`;
+function fitSpecies(){
+  const el = fsite.querySelector(".fspecies");
+  if(!el?.clientWidth) return;
+  el.style.removeProperty("--fit");
+  for(let fit = .98; el.scrollWidth > el.clientWidth && fit > .7; fit -= .02) el.style.setProperty("--fit", fit.toFixed(2));
+}
+new ResizeObserver(fitSpecies).observe(fsite);
+document.fonts.addEventListener("loadingdone", fitSpecies);
+
+function drawSite(){
+  const s = SITES[siteIx];
   const ko = s.ko || (s.species && DATA.find(d => d.sci === s.species && d.ko)?.ko);
   const species = s.species ? `<i>${scientificName(s.species)}</i>` : "—";
   const position = s.north ? `${s.north}, ${s.east}` : `${s.lat.toFixed(2)}°N, ${s.lon.toFixed(2)}°E`;
-  fsite.innerHTML =
-    `<div class="fphotos${ph.length > 2 ? " gallery" : ""}">${ph.map(fieldPhoto).join("")}${ph.length ? fieldExpand : ""}</div>`
-    + `<div class="fbody">
-        <div class="fhead"><span class="fk"><span>Log </span>${two(siteIx + 1)}${n > 1 ? ` <i>/ ${two(n)}</i>` : ""}</span>${n > 1 ?
-          `<span class="fnav"><button type="button" data-d="-1" aria-label="이전 채집 기록">${arrow("M9.5 3.5L5 8l4.5 4.5")}</button>`
-          + `<button type="button" data-d="1" aria-label="다음 채집 기록">${arrow("M6.5 3.5L11 8l-4.5 4.5")}</button></span>` : ""}</div>
-        <h3>${escH(s.name)}</h3>
-        <dl class="fmeta">
-          ${!s.species && s.note ? `<dt>Note</dt><dd class="fspecies">${escH(s.note)}</dd>`
-            : `<dt>Species</dt><dd class="fspecies">${ko ? `<strong>${escH(ko)}</strong>` : ""}${species}</dd>`}
-          <dt>Location</dt><dd title="${escH(s.place || "")}">${escH(s.place || "—")}</dd>
-          <dt>Date</dt><dd>${s.date ? fDate(s.date) : "—"}</dd>
-          <dt>Position</dt><dd>${position}</dd>
-        </dl>
-      </div>`;
+  fsite.querySelector(".fphotos").replaceWith(photosOf(siteIx).el);
+  fsite.querySelector(".fk").innerHTML = `<span>Log </span>${two(siteIx + 1)} <i>/ ${two(SITES.length)}</i>`;
+  fsite.querySelector("h3").textContent = s.name;
+  fsite.querySelector(".fmeta").innerHTML =
+    `<dt>Date</dt><dd>${fDate(s.date)}</dd>
+       <dt>Location</dt><dd title="${escH(s.place)}">${escH(s.place)}</dd>
+       <dt>Position</dt><dd>${position}</dd>
+       <dt class="ko">국명</dt><dd>${escH(ko || "—")}</dd>
+       <dt class="ko">학명</dt><dd class="fspecies">${species}</dd>
+       <dt>Note</dt><dd>${escH(s.note || "—")}</dd>`;
+  fitSpecies();
   fieldMap?.select();
-  if(animate){ fsite.classList.remove("sw"); void fsite.offsetWidth; fsite.classList.add("sw"); }
+  // 앞뒤 기록의 사진을 미리 준비해 바로 넘어가게 한다.
+  photosOf(siteIx + 1); photosOf(siteIx - 1);
+}
+async function pickSite(i, browsing){
+  siteIx = (i + SITES.length) % SITES.length;
+  if(browsing) history.replaceState(history.state, "", "#/fieldwork/" + SITES[siteIx].slug);
+  const index = siteIx, photos = photosOf(index);
+  // 사진이 아직 없으면 잠시 이전 카드를 유지한다. 느린 연결에서는 0.6초 뒤 글부터 바꾼다.
+  if(browsing && !photos.done){
+    await Promise.race([photos.ready, new Promise(done => setTimeout(done, 600))]);
+    if(index !== siteIx) return;
+  }
+  drawSite();
 }
 fsite.addEventListener("click", e => {
   const nav = e.target.closest(".fnav button"), box = e.target.closest(".fphotos");
   if(nav){
     pickSite(siteIx + +nav.dataset.d, true);
-    fsite.querySelector(`.fnav button[data-d="${nav.dataset.d}"]`).focus();
   } else if(box){
     // 확대 버튼은 첫 사진부터, 사진을 직접 누르면 그 사진부터 연다.
     const s = SITES[siteIx], ph = e.target.closest(".fph");
-    openPhotos(s.photos.map(p => ({src:p.src || `fieldwork/${p.f}.webp`, alt:p.alt,
-      caption:[s.name, fDate(s.date), s.ko, p.view].filter(Boolean).join(" · ")})), ph ? +ph.dataset.j : 0);
+    openPhotos(s.photos.map(p => ({src:`fieldwork/${p.f}.webp`, alt:p.alt,
+      caption:[s.name, fDate(s.date), s.ko].filter(Boolean).join(" · ")})), ph ? +ph.dataset.j : 0);
   }
 });
 
@@ -2299,7 +2335,7 @@ function show(route){
   syncSlides();
   if(id === "fieldwork" && SITES.length){
     const index = SITES.findIndex(site => site.slug === sub);
-    if(index >= 0 || !fsite.childElementCount) pickSite(Math.max(0,index));
+    if(index >= 0 || !fsite.querySelector("h3").textContent) pickSite(Math.max(0,index));
     showMap();
   }
   document.title = (TITLES[id] ? TITLES[id] + " — " : "") + "Jo Sunghee · Evosys Lab, JBNU";
