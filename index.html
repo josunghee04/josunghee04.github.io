@@ -863,30 +863,63 @@
      wide or 560px tall those pages keep the normal scrolling layout. */
   @media (min-width:901px) and (min-height:560px){
     html{scrollbar-gutter:auto;overflow-y:hidden}
-    body{--u:clamp(0px,calc(100vh - 560px),400px);--wave:calc(22px + var(--u)*.16);
+    body{--u:clamp(0px,calc(100vh - 560px),400px);--wave:calc(22px + var(--u)*.09);
+      --frame:min(100vw - 78px,clamp(940px,108dvh,1120px));   /* 머리글, 본문, 푸터가 함께 쓰는 폭. 78px는 양옆 여백과 스크롤 막대 자리 */
       height:100vh;height:100dvh;min-height:0}
     body:not(.home){overflow:hidden}
     .footwave,.footwave svg{height:var(--wave)}
     body.home .footwave{margin-top:calc(-1*var(--wave))}
     .hero-in{padding-bottom:calc(46px + var(--u)*.1)}
-    footer{padding-top:calc(6px + var(--u)*.05);padding-bottom:calc(10px + var(--u)*.09)}
+    .hero-in h1{font-size:clamp(36px,3.3vw,48px);margin-bottom:8px}
+    .bar,.hero-in{max-width:calc(var(--frame) + 56px)}
+    .bar{padding-block:clamp(10px,1.7vh,16px)}
+    .mark{font-size:13.5px}
+    .mark .logo{width:30px;height:30px}
+    .mark small{font-size:10.5px;margin-top:1px}
+    nav{font-size:14px;gap:24px}
+    nav a{position:relative}
+    nav a::after{content:"";position:absolute;inset:-9px -12px}
+    footer{padding:calc(6px + var(--u)*.02) max(28px,calc((100% - var(--frame)) / 2)) calc(10px + var(--u)*.03)}
     section.page.on{flex:1 1 0;min-height:0;overflow-y:auto;max-width:none;scrollbar-gutter:stable both-edges;
       padding:0 28px calc(6px + var(--u)*.145)}
-    section.page .sec-head{padding-top:calc(8px + var(--u)*.05);margin-bottom:calc(10px + var(--u)*.04)}
-    .sec-head{--title-size:calc(25px + var(--u)*.048);--icon-size:calc(26px + var(--u)*.025)}
+    section.page .sec-head{padding-top:calc(8px + var(--u)*.04);margin-bottom:calc(10px + var(--u)*.015)}
+    .sec-head{--title-size:calc(24px + var(--u)*.02);--icon-size:calc(22px + var(--u)*.01);gap:8px}
+    #profile .profile{--space:clamp(14px,2.3dvh,24px);font-size:clamp(13px,1.5dvh,14px)}
+    .who{gap:16px}
+    .who-pic{width:clamp(64px,8.6dvh,84px)}
+    .who-name{font-size:clamp(18px,2.3dvh,22px)}
+    .dl dt{font-size:10.5px}
+    .record h3{font-size:clamp(16px,1.95dvh,18px)}
     #fieldwork.on{display:flex;flex-direction:column}
     #research.on{padding-bottom:12px}
     #research .sec-head{margin-bottom:calc(12px + var(--u)*.015)}
-    .field{flex:0 1 auto;min-height:0;grid-template-columns:clamp(290px,40%,calc(324px + var(--u)*.315)) minmax(0,1fr);column-gap:calc(16px + var(--u)*.03)}
+    .research{margin-block:0}
+    .research-order{gap:8px;margin-bottom:clamp(10px,1.7dvh,16px);font-size:clamp(20px,2.6dvh,24px)}
+    .research-order span,.rhead span{font-size:14px}
+    .rcard{gap:24px;padding:0;min-height:clamp(80px,12.4dvh,116px)}
+    .rmark{width:clamp(48px,7.2dvh,64px)}
+    .rcard h4{font-size:clamp(21px,2.9dvh,26px);letter-spacing:0}
+    .field{flex:0 1 auto;min-height:0;grid-template-columns:clamp(290px,38%,390px) minmax(0,1fr);column-gap:min(24px,calc(16px + var(--u)*.03))}
     .fside,.mapfig{min-height:0}
-    .fbody{padding:calc(9px + var(--u)*.03) 22px calc(11px + var(--u)*.03)}
-    .fbody h3{font-size:calc(20px + var(--u)*.014)}
-    .fmeta{margin-top:calc(7px + var(--u)*.03);padding-top:calc(7px + var(--u)*.025);row-gap:calc(3px + var(--u)*.015)}
+    .fbody{padding:min(20px,calc(10px + var(--u)*.035))}
+    .fbody h3{margin-top:0;font-size:calc(19px + var(--u)*.008)}
+    .fmeta{margin-top:calc(7px + var(--u)*.015);padding-top:calc(7px + var(--u)*.015);row-gap:calc(3px + var(--u)*.013);font-size:13px}
+    .fmeta dt{--label:10px}
+    .fnav button{width:28px;height:28px}
+    .fexpand{width:32px;height:32px;padding:7px}
+    .fexpand::after{inset:-8px}
     .mapfig figcaption{margin-top:calc(4px + var(--u)*.015)}
     #works.on{padding-bottom:10px}
     #works.on:has(#tab-pre[aria-selected="true"]){padding-bottom:0}
-    .works{padding-top:calc(2px + var(--u)*.02);padding-bottom:calc(2px + var(--u)*.02)}
-    .wcol{padding-top:calc(16px + var(--u)*.032);padding-bottom:calc(16px + var(--u)*.032)}
+    .work-tabs{margin-block:-4px}   /* 탭의 중심을 제목의 중심에 맞춘다 */
+    .work-tabs button{min-height:32px;padding:4px 14px;font-size:14px}
+    .work-tabs span{font-size:13px}
+    .work-tabs button::after{content:"";position:absolute;inset:-8px 0}
+    .works{padding:0 24px}
+    .wcol{padding-block:min(24px,calc(10px + var(--u)*.06))}
+    .wphotos{margin-left:10px}
+    .wtk{font-size:13px}
+    .wintro h4{font-size:18px}
     .wintro{margin-top:calc(7px + var(--u)*.016);padding-top:calc(7px + var(--u)*.016)}
     .wintro p{font-size:min(13.5px,calc(12.6px + var(--u)*.003));line-height:min(22px,calc(18px + var(--u)*.012))}
     .wphotos{--pw:calc(60px + var(--u)*.075)}
@@ -901,7 +934,7 @@
   }
   @media(min-width:761px) and (min-height:480px){
     /* 모든 페이지의 제목과 본문을 Archive의 두 줄 표본 그리드에 정렬한다. */
-    section.page.on > *{width:100%;max-width:min(var(--frame,1124px),clamp(948px,118dvh,1220px));margin-inline:auto}
+    section.page.on > *{width:100%;max-width:var(--frame,clamp(948px,118dvh,1124px));margin-inline:auto}
     #archive .controls{top:0;padding:calc(6px + var(--u)*.02) 0 calc(10px + var(--u)*.02)}
     /* archive: search, group chips and sort share one row; count + pager move up beside the title;
        the grid then fills the rest of the screen — rows and photo height are set by the script (--thumb) */
@@ -925,8 +958,27 @@
     }
   }
   @media(min-width:901px) and (min-height:560px){
-    body:has(#archive.on) .footwave,body:has(#archive.on) .footwave svg{height:calc(20px + var(--u)*.095)}
-    body:has(#archive.on) footer{padding-block:calc(6px + var(--u)*.04) calc(10px + var(--u)*.06)}
+    .search input{padding-block:9px;font-size:13.5px}
+    .chip{font-size:13px}
+    .chip .taxon{font-size:15px}
+    .chip .n{font-size:12px}
+    .dd-btn,.dd-menu button{font-size:13px}
+    .dd-btn{min-height:34px}
+    .sortwrap .lbl,.rl-head{font-size:12.5px}
+    .pager button{position:relative;width:28px;height:28px}
+    .pager button::after{content:"";position:absolute;inset:-8px}
+    .pager svg{width:16px;height:16px}
+    #pg-num{min-width:44px;font-size:14px}
+    .grid{gap:16px}
+    .sci,.grid.trio .sci{font-size:clamp(14.5px,6.4cqi,16px)}
+    .card-meta .kname{font-size:13px}
+    .card-meta .group{font-size:14px}
+    .spec-no,.pcount{font-size:10.5px}
+    .panel-top h3{font-size:26px}
+    @container (max-width:240px){
+      .card-meta .kname{font-size:12.5px}
+      .card-meta .group{font-size:13px}
+    }
   }
   @media(min-width:761px) and (max-width:900px) and (min-height:480px){
     .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -935,8 +987,7 @@
   @media(min-width:761px) and (max-width:1179px) and (min-height:480px){
     .search kbd{display:none}
   }
-  /* Archive 기준 폭은 창의 높이에도 따라 달라지므로 낮은 화면에서도 좁은 카드 여백을 쓴다. */
-  @media(min-width:821px) and ((max-width:1199px) or (max-height:959px)){
+  @media(min-width:821px) and ((max-width:900px) or (max-height:559px)){
     .works{padding-inline:22px}
     .wcol{padding-block:12px}
     .wphotos{margin-left:0}
@@ -946,34 +997,15 @@
     .wphotos{--pw:44px}
     .wintro p{line-height:17px}
   }
-  @media(min-width:901px) and (min-height:800px){
-    .fmeta{font-size:14px}
-  }
   @media(min-width:1100px) and (min-height:880px){
-    .wt{font-size:17px}
-    .wtk,.wm{font-size:14px}
-    .wintro p{font-size:14.5px;line-height:1.7}
-    .wintro h4{font-size:22px}
-    .witem:has(.wintro) .wphotos:has(.wposter:only-child){width:min(31vw,38vh,380px)}
+    .wt{font-size:16px}
+    .wm{font-size:13px}
+    .wintro p{line-height:1.65}
+    .witem:has(.wintro) .wphotos:has(.wposter:only-child){width:290px}
   }
   @media(min-width:901px) and (min-height:661px) and ((max-width:1099px) or (max-height:879px)){
-    .witem:has(.wintro) .wphotos:has(.wposter:only-child){width:clamp(188px,calc(50vw - 255px),280px)}
+    .witem:has(.wintro) .wphotos:has(.wposter:only-child){width:clamp(188px,calc(50vw - 255px),250px)}
     .wintro p{line-height:1.5}
-  }
-  /* 넓은 화면의 공통 바깥 폭 */
-  @media(min-width:1250px) and (min-height:700px){
-    body{--frame:min(90vw,160vh,1440px)}
-    .bar,.hero-in{max-width:calc(var(--frame) + 56px)}
-    footer{padding-inline:calc((100% - var(--frame)) / 2)}
-  }
-  @media(min-width:1400px) and (min-height:880px){
-    section.page.on:not(#archive){padding-bottom:5px}
-    .field{grid-template-columns:clamp(430px,39%,calc(45vh + 88px)) minmax(0,1fr)}
-    .fbody{padding:clamp(20px,calc(7vh - 43px),35px) 28px}
-    .fmeta{font-size:15px;row-gap:clamp(11px,calc(4vh - 25px),18px)}
-    .fbody h3{font-size:28px}
-    .fmeta dt{--label:11px}
-    .fk{font-size:11px}
   }
   /* ---------- phones ---------- */
   /* Keep the sort row in place when the selected group changes the result text. */
@@ -1699,6 +1731,7 @@ const grid = document.getElementById("grid");
 /* Show at most two rows per page in the one-screen layout.
    In the scrolling layout (phones, short windows) every specimen is listed. */
 const archiveFit = matchMedia("(min-width:761px) and (min-height:480px)");
+const laptopFit = matchMedia("(min-width:901px) and (min-height:560px)");   // 이 크기부터 사진을 조금 낮게 둔다
 const pagerEl = document.getElementById("pager"), pgNum = document.getElementById("pg-num"),
       pgPrev = document.getElementById("pg-prev"), pgNext = document.getElementById("pg-next");
 let page = 0, pages = 1, listKey = "";
@@ -1747,7 +1780,7 @@ function fillPage(list){
   const card = grid.firstElementChild;
   const rows = Math.ceil(items.length / (trio ? 3 : cols));
   const textH = card.offsetHeight - card.querySelector(".thumb").offsetHeight;
-  const thumb = Math.min((room - gap*(rows - 1)) / rows - textH - 1, card.offsetWidth * (rows === 1 ? 1 : .83));
+  const thumb = Math.min((room - gap*(rows - 1)) / rows - textH - 1, card.offsetWidth * (laptopFit.matches ? (rows === 1 ? .8 : .72) : (rows === 1 ? 1 : .83)));
   grid.style.setProperty("--thumb", Math.floor(thumb) + "px");
 }
 
