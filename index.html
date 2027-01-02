@@ -472,8 +472,9 @@
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .fmeta{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:7px 18px;margin:14px 0 0;padding-top:13px;
     border-top:1px solid var(--line-soft);font-size:12.5px;line-height:1.5}
-  .fmeta dt{color:var(--muted);font-size:9.5px;letter-spacing:.18em;font-weight:600;text-transform:uppercase}
-  .fmeta dt.ko{letter-spacing:.8em}
+  .fmeta dt{--label:9.5px;color:var(--muted);font-size:var(--label);letter-spacing:.18em;font-weight:600;text-transform:uppercase}
+  /* 한글은 같은 크기의 영문 대문자보다 작아 보여 조금 키운다. */
+  .fmeta dt.ko{font-size:calc(var(--label)*1.2);line-height:1;letter-spacing:.65em}
   .fmeta dd{margin:0;min-width:0;color:var(--ink-2);font-variant-numeric:tabular-nums;word-break:keep-all}
   /* 모든 값을 한 줄로 두어 기록마다 카드 크기가 같다. 긴 학명은 --fit만큼 줄인다. */
   .fmeta dd{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -538,7 +539,7 @@
     .fmeta{grid-column:1 / -1;margin-top:7px;padding-top:7px;row-gap:3px}
     .fnav button{width:34px;height:34px}
     .fnav button::after{inset:-4px}
-    .fmeta dt{font-size:10.5px;letter-spacing:.14em}
+    .fmeta dt{--label:10.5px;letter-spacing:.14em}
     .fk{font-size:10.5px}
     @container (max-width:350px){
       .fbody{column-gap:8px;padding-inline:12px}
@@ -971,7 +972,8 @@
     .fbody{padding:clamp(20px,calc(7vh - 43px),35px) 28px}
     .fmeta{font-size:15px;row-gap:clamp(11px,calc(4vh - 25px),18px)}
     .fbody h3{font-size:28px}
-    .fmeta dt,.fk{font-size:11px}
+    .fmeta dt{--label:11px}
+    .fk{font-size:11px}
   }
   /* ---------- phones ---------- */
   /* Keep the sort row in place when the selected group changes the result text. */
@@ -2153,7 +2155,8 @@ const SITES = [
     photos:[ {f:"chuja-reservoir-4", w:4, h:3, alt:"검은 차수막을 두른 제4수원지와 뒤편의 소나무 숲"} ] },
   { slug:"naedong", name:"내동저수지", place:"인천 옹진군 영흥면 내리",
     date:"2026-11-15", lat:37.2678, lon:126.4811, side:"w",
-    photos:[ {f:"naedong-1", w:4, h:3, alt:"좌대 위에서 통발에 든 채집물을 바구니에 옮겨 담는 모습"} ] },
+    photos:[ {f:"naedong-1", w:4, h:3, alt:"좌대 위에서 통발에 든 채집물을 바구니에 옮겨 담는 모습"},
+             {f:"naedong-3", w:3, h:4, alt:"손바닥에 올린 짙은 갈색 새우의 옆모습"} ] },
   { ...locality("맏내제 옆", "전북 전주시 완산구 평화동", "e", [35,47,1.3], [127,8,32.3]),
     slug:"matnaeje", date:"2026-10-17", species:"Cambaroides similis",
     photos:[ {f:"matnaeje-1", w:4, h:3, alt:"얕은 물속 자갈 위에 있는 가재의 등면"},
